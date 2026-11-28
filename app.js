@@ -856,7 +856,7 @@ const I18N = {
   }
 };
 
-/* ---------- Force-Translate Old Vietnamese Seed Data to English ---------- */
+/* ---------- Auto-Translate Any Legacy Vietnamese Data to 100% English ---------- */
 const VI_TO_EN_MAP = {
   "ngân hàng toss": "Toss Bank",
   "ngân hàng việt nam": "Vietnam Bank",
@@ -881,12 +881,13 @@ function translateSeedStrings(data) {
   let changed = false;
   const tr = s => {
     if (!s) return s;
-    const key = String(s).trim().toLowerCase();
+    const raw = String(s).trim();
+    const key = raw.toLowerCase();
     if (VI_TO_EN_MAP[key]) {
       changed = true;
       return VI_TO_EN_MAP[key];
     }
-    return s;
+    return raw;
   };
   (data.wallets || []).forEach(w => {
     w.name = tr(w.name);
@@ -1418,7 +1419,7 @@ function renderJarModal() {
       </div>
       <div class="modal-body">
         ${S.jars.map((j, i) => `
-          <div class="card" style="padding:10px 14px;margin-bottom:8px">
+          <div class="card" style="padding:10px;margin-bottom:8px">
             <div class="row">
               <input value="${esc(j.n)}" placeholder="${t("jarName")}" onchange="S.jars[${i}].n=this.value;save()" style="width:70%">
               <b class="num" id="jp-lbl-${i}">${j.p}%</b>
@@ -1427,7 +1428,7 @@ function renderJarModal() {
               oninput="S.jars[${i}].p=+this.value;document.getElementById('jp-lbl-${i}').textContent=this.value+'%';updateModalTotal()"
               onchange="save()">
           </div>`).join("")}
-        <div id="modal-total" class="card ${tp == 100 ? "" : "deep"}" style="padding:10px 14px">
+        <div id="modal-total" class="card ${tp == 100 ? "" : "deep"}" style="padding:10px">
           ${t("jarTotal")}: ${tp}% ${tp == 100 ? "✓" : t("need100")}
         </div>
         <button class="btn" style="width:100%" onclick="jarModal=false;save();draw()">${t("done")}</button>
@@ -1649,11 +1650,11 @@ function goals() {
   const tr = S.tx.filter(t => t.travel).reduce((a, t) => a + cv(t.amt, t.cur, "KRW"), 0);
   return `
   <div class="card vel travel-banner">
-    <div class="travel-banner-text">
-      <b>${t("travelMode")}</b>
-      <div class="sm">${t("travelDesc")}</div>
+    <div class="travel-info">
+      <b class="travel-title">${t("travelMode")}</b>
+      <div class="sm travel-sub">${t("travelDesc")}</div>
     </div>
-    <button class="btn" onclick="S.travel=!S.travel;save();draw()">${S.travel ? t("on") : t("off")}</button>
+    <button class="btn travel-toggle" onclick="S.travel=!S.travel;save();draw()">${S.travel ? t("on") : t("off")}</button>
   </div>
   <div class="card">${t("travelSpent")}: <b class="num">${f(tr, "KRW")}</b></div>
 
