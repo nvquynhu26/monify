@@ -856,6 +856,53 @@ const I18N = {
   }
 };
 
+/* ---------- Auto-Migrate Old Vietnamese Seed Data to English ---------- */
+const VI_TO_EN_MAP = {
+  "Ngân hàng Toss": "Toss Bank",
+  "Ngân hàng Việt Nam": "Vietnam Bank",
+  "Tiền mặt USD": "USD Cash",
+  "Tiền mặt Việt Nam": "VND Cash",
+  "Tiền mặt Hàn Quốc": "KRW Cash",
+  "Hàn Quốc": "South Korea",
+  "Việt Nam": "Vietnam",
+  "Quốc tế": "Global",
+  "Sổ tiết kiệm Hàn Quốc": "Korea Savings Account",
+  "Sổ tiết kiệm Việt Nam": "Vietnam Savings Account",
+  "Thiết yếu": "Necessities",
+  "Học phí/Giáo dục": "Education",
+  "Tiết kiệm dài hạn": "Long-term Savings",
+  "Hưởng thụ": "Play",
+  "Đầu tư": "Investment",
+  "Gửi về nhà": "Give / Home",
+  "Học phí kỳ sau": "Next Semester Tuition"
+};
+
+function translateSeedStrings(data) {
+  let changed = false;
+  const tr = s => {
+    if (s && VI_TO_EN_MAP[s]) {
+      changed = true;
+      return VI_TO_EN_MAP[s];
+    }
+    return s;
+  };
+  (data.wallets || []).forEach(w => {
+    w.name = tr(w.name);
+    w.country = tr(w.country);
+  });
+  (data.savings || []).forEach(s => {
+    s.bank = tr(s.bank);
+    s.country = tr(s.country);
+  });
+  (data.jars || []).forEach(j => {
+    j.n = tr(j.n);
+  });
+  (data.goals || []).forEach(g => {
+    g.n = tr(g.n);
+  });
+  return changed;
+}
+
 /* ---------- App State (100% English by default) ---------- */
 let lang = localStorage.getItem("mf_lang") || "en";
 if (!I18N[lang]) lang = "en";
@@ -935,14 +982,14 @@ function seed() {
   const w = (id, name, type, country, cur, bal) => ({ id, name, type, country, cur, bal });
   s.wallets = [
     w(1, "Toss Bank", "Bank", "South Korea", "KRW", 1e6),
-    w(2, "Vietcombank", "Bank", "Vietnam", "VND", 3e6),
+    w(2, "Vietnam Bank", "Bank", "Vietnam", "VND", 3e6),
     w(3, "USD Cash", "Cash", "Global", "USD", 1000),
     w(4, "VND Cash", "Cash", "Vietnam", "VND", 7e6),
     w(5, "KRW Cash", "Cash", "South Korea", "KRW", 3e5)
   ];
   s.savings = [
-    { id: 1, bank: "Korea Savings", country: "South Korea", cur: "KRW", principal: 1e7, start: "2025-06-03", mat: "2026-06-03", rate: 3 },
-    { id: 2, bank: "Vietnam Savings", country: "Vietnam", cur: "VND", principal: 2e8, start: "2026-06-03", mat: "2027-06-03", rate: 5 }
+    { id: 1, bank: "Korea Savings Account", country: "South Korea", cur: "KRW", principal: 1e7, start: "2025-06-03", mat: "2026-06-03", rate: 3 },
+    { id: 2, bank: "Vietnam Savings Account", country: "Vietnam", cur: "VND", principal: 2e8, start: "2026-06-03", mat: "2027-06-03", rate: 5 }
   ];
   s.subs = [
     { n: "Coupang Wow", amt: 7890, cur: "KRW", day: 5 },
@@ -1003,7 +1050,8 @@ async function doLogin() {
   if (!r.ok) return $("#m").textContent = r.msg || t("loginErr");
   U = { dob: "2000-01-01", phone: "", ...r.user };
   S = { ...blank(), ...(r.data || (U.id == 1 ? seed() : {})) };
-  if (!r.data) save();
+  const wasMigrated = translateSeedStrings(S);
+  if (!r.data || wasMigrated) save();
   tab = 0;
   menuOpen = false;
   menuSub = "";
