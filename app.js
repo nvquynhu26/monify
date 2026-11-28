@@ -856,33 +856,35 @@ const I18N = {
   }
 };
 
-/* ---------- Auto-Migrate Old Vietnamese Seed Data to English ---------- */
+/* ---------- Force-Translate Old Vietnamese Seed Data to English ---------- */
 const VI_TO_EN_MAP = {
-  "Ngân hàng Toss": "Toss Bank",
-  "Ngân hàng Việt Nam": "Vietnam Bank",
-  "Tiền mặt USD": "USD Cash",
-  "Tiền mặt Việt Nam": "VND Cash",
-  "Tiền mặt Hàn Quốc": "KRW Cash",
-  "Hàn Quốc": "South Korea",
-  "Việt Nam": "Vietnam",
-  "Quốc tế": "Global",
-  "Sổ tiết kiệm Hàn Quốc": "Korea Savings Account",
-  "Sổ tiết kiệm Việt Nam": "Vietnam Savings Account",
-  "Thiết yếu": "Necessities",
-  "Học phí/Giáo dục": "Education",
-  "Tiết kiệm dài hạn": "Long-term Savings",
-  "Hưởng thụ": "Play",
-  "Đầu tư": "Investment",
-  "Gửi về nhà": "Give / Home",
-  "Học phí kỳ sau": "Next Semester Tuition"
+  "ngân hàng toss": "Toss Bank",
+  "ngân hàng việt nam": "Vietnam Bank",
+  "tiền mặt usd": "USD Cash",
+  "tiền mặt việt nam": "VND Cash",
+  "tiền mặt hàn quốc": "KRW Cash",
+  "hàn quốc": "South Korea",
+  "việt nam": "Vietnam",
+  "quốc tế": "Global",
+  "sổ tiết kiệm hàn quốc": "Korea Savings Account",
+  "sổ tiết kiệm việt nam": "Vietnam Savings Account",
+  "thiết yếu": "Necessities",
+  "học phí/giáo dục": "Education",
+  "tiết kiệm dài hạn": "Long-term Savings",
+  "hưởng thụ": "Play",
+  "đầu tư": "Investment",
+  "gửi về nhà": "Give / Home",
+  "học phí kỳ sau": "Next Semester Tuition"
 };
 
 function translateSeedStrings(data) {
   let changed = false;
   const tr = s => {
-    if (s && VI_TO_EN_MAP[s]) {
+    if (!s) return s;
+    const key = String(s).trim().toLowerCase();
+    if (VI_TO_EN_MAP[key]) {
       changed = true;
-      return VI_TO_EN_MAP[s];
+      return VI_TO_EN_MAP[key];
     }
     return s;
   };
@@ -1416,7 +1418,7 @@ function renderJarModal() {
       </div>
       <div class="modal-body">
         ${S.jars.map((j, i) => `
-          <div class="card" style="padding:10px;margin-bottom:8px">
+          <div class="card" style="padding:10px 14px;margin-bottom:8px">
             <div class="row">
               <input value="${esc(j.n)}" placeholder="${t("jarName")}" onchange="S.jars[${i}].n=this.value;save()" style="width:70%">
               <b class="num" id="jp-lbl-${i}">${j.p}%</b>
@@ -1425,7 +1427,7 @@ function renderJarModal() {
               oninput="S.jars[${i}].p=+this.value;document.getElementById('jp-lbl-${i}').textContent=this.value+'%';updateModalTotal()"
               onchange="save()">
           </div>`).join("")}
-        <div id="modal-total" class="card ${tp == 100 ? "" : "deep"}" style="padding:10px">
+        <div id="modal-total" class="card ${tp == 100 ? "" : "deep"}" style="padding:10px 14px">
           ${t("jarTotal")}: ${tp}% ${tp == 100 ? "✓" : t("need100")}
         </div>
         <button class="btn" style="width:100%" onclick="jarModal=false;save();draw()">${t("done")}</button>
@@ -1646,8 +1648,11 @@ function radarChart() {
 function goals() {
   const tr = S.tx.filter(t => t.travel).reduce((a, t) => a + cv(t.amt, t.cur, "KRW"), 0);
   return `
-  <div class="card vel row">
-    <div><b>${t("travelMode")}</b><div class="sm">${t("travelDesc")}</div></div>
+  <div class="card vel travel-banner">
+    <div class="travel-banner-text">
+      <b>${t("travelMode")}</b>
+      <div class="sm">${t("travelDesc")}</div>
+    </div>
     <button class="btn" onclick="S.travel=!S.travel;save();draw()">${S.travel ? t("on") : t("off")}</button>
   </div>
   <div class="card">${t("travelSpent")}: <b class="num">${f(tr, "KRW")}</b></div>
