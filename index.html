@@ -1,330 +1,1450 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Monify – My Finance Manager</title>
-<style>
-:root{--page:#ECE9F3;--ink:#150811;--pb:#AAAAFF;--th:#BEB8CD;--dp:#531245;--vp:#623B70;--card:#231427;--card2:#2d1b32;--mut:#a398ab;--ok:#8fe3b0;--warn:#ffb86b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0b0409}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--page);font-family:Inter,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;justify-content:center;padding:16px;min-height:100vh;color-scheme:dark}
-.ph{width:390px;max-width:100%;height:780px;max-height:calc(100vh - 32px);background:var(--ink);border-radius:38px;border:8px solid #000;display:flex;flex-direction:column;overflow:hidden;position:relative;color:#faf9f8}
-#v{flex:1;overflow-y:auto;padding:18px 16px 12px;background:radial-gradient(120% 40% at 50% 0,#623B70 0,#150811 70%)}
-#v::-webkit-scrollbar{display:none}
-nav{display:flex;background:#0d050f;padding:8px 6px 10px;gap:2px}
-nav button{flex:1;border:0;background:none;color:var(--mut);font:600 11px inherit;padding:7px 0;border-radius:16px;cursor:pointer}
-nav button b{display:block;font-size:18px;font-weight:400}
-nav button.on{background:#faf9f8;color:var(--ink)}
-h2{font-size:19px;margin:2px 0 4px}h3{font-size:14px;margin:16px 0 8px;color:var(--th)}
-.sub{font-size:12px;color:var(--mut);margin-bottom:12px}
-.bdg{display:inline-block;font-size:10px;background:var(--vp);border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:middle}
-.card{background:var(--card);border-radius:18px;padding:13px;margin-bottom:10px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.big{font-size:34px;font-weight:700;text-align:center;margin:6px 0}
-.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.chip{border:0;border-radius:14px;padding:6px 11px;font:600 12px inherit;background:#ffffff1f;color:#faf9f8;cursor:pointer}
-.chip.on{background:#faf9f8;color:var(--ink)}
-.bar{height:8px;border-radius:5px;background:#ffffff1f;overflow:hidden;margin-top:7px}
-.bar i{display:block;height:100%;background:var(--pb);border-radius:5px;transition:width .3s}
-.bar i.w{background:var(--warn)}
-.mut{color:var(--mut);font-size:12px}.ok{color:var(--ok)}.wn{color:var(--warn)}
-input,select{background:var(--card2);border:1px solid #ffffff22;color:#faf9f8;border-radius:12px;padding:9px 10px;font:14px inherit;width:100%;min-width:0}
-input[type=range]{padding:0;accent-color:var(--pb)}
-.btn{width:100%;border:0;border-radius:14px;padding:12px;background:var(--pb);color:var(--ink);font:700 14px inherit;cursor:pointer;margin-top:8px}
-.btn.s{background:#ffffff1f;color:#faf9f8}
-.sw{width:42px;height:24px;border-radius:12px;background:#ffffff33;position:relative;border:0;cursor:pointer;flex:none}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
-.sw.on{background:var(--pb)}.sw.on::after{left:21px;background:var(--ink)}
-.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
-.best{outline:2px solid var(--pb)}
-.qr{display:grid;grid-template-columns:repeat(15,1fr);width:180px;height:180px;margin:10px auto;background:#fff;padding:8px;border-radius:12px}
-.qr i{background:#150811}.qr i.o{background:#fff}
-.cols{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:8px}
-.cols div{flex:1;border-radius:5px 5px 0 0;background:var(--pb)}
-.cols div.x{background:var(--warn)}
-.ring{width:130px;height:130px;border-radius:50%;margin:8px auto;display:grid;place-items:center}
-.ring div{width:100px;height:100px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:700}
-.toast{position:absolute;left:16px;right:16px;bottom:78px;background:#faf9f8;color:var(--ink);padding:11px 14px;border-radius:14px;font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
-.toast.on{opacity:1;transform:none}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-body{color-scheme:light}
-:root{--card:rgba(255,255,255,.62);--card2:rgba(255,255,255,.75);--mut:#8a8594;--ok:#1f9d63;--warn:#d9822b}
-.ph{background:#ECEAF2;color:#150811}
-#v{background:#ECEAF2}
-h3{color:#8a8594;font-weight:500}
-.card{backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 16px rgba(83,18,69,.06)}
-.ph b[style*="color:#fff"]{color:#150811!important}
-input,select{background:rgba(255,255,255,.8);color:#150811;border:1px solid rgba(0,0,0,.07)}
-.chip{background:rgba(255,255,255,.7);color:#150811}
-.chip.on{background:#000;color:#fff}
-.bar{background:rgba(0,0,0,.08)}
-.sw{background:rgba(0,0,0,.18)}.sw.on{background:#150811}.sw.on::after{background:#fff}
-.btn{background:#150811;color:#fff;border-radius:22px}
-.btn.s{background:rgba(255,255,255,.75);color:#150811}
-.best{outline:2px solid var(--pb)}
-.ring div{background:#f6f5fa}
-.toast{background:#150811;color:#fff}
-nav{margin:0 12px 12px;border-radius:32px;background:rgba(214,212,222,.85);backdrop-filter:blur(10px);padding:6px}
-nav button{color:#150811;border-radius:26px;font-size:10px;font-weight:500}
-nav button.on{background:#fff;color:#150811;font-weight:700}
-.hero{margin:-18px -16px 8px;padding:20px 16px 16px;background:linear-gradient(165deg,#b9b4f6 0,#cfcaf3 55%,#d9d4ea 100%);border-radius:0 0 34px 34px}
-.hero .big{color:#150811;font-size:38px}
-.hero .mut{color:#3d3548}
-.hero .chips{background:rgba(255,255,255,.4);border-radius:28px;padding:5px;width:max-content;max-width:100%;margin:14px auto 0;backdrop-filter:blur(8px)}
-.hero .chip{background:none;color:#8a85a8}.hero .chip.on{background:#000;color:#fff}
-.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#623B70,#AAAAFF);border:2px solid #fff;display:grid;place-items:center;font-weight:700;color:#fff}
-.gl{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);display:grid;place-items:center;font-size:16px}
-.pill{display:inline-block;background:rgba(255,255,255,.6);border-radius:12px;padding:3px 10px;font-size:12px}
-.ex{display:flex;align-items:center;gap:8px}
-.ex>div{flex:1;background:rgba(255,255,255,.62);border-radius:22px;padding:12px 16px;border:1px solid rgba(255,255,255,.8)}
-.ex input{background:none;border:0;padding:2px 0;font-size:22px;width:100%}
-.ex>button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#c9c7d1;color:#fff;font-size:18px;cursor:pointer}
-.act{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.06)}.act:last-child{border:0}
-.act i{width:38px;height:38px;border-radius:10px;background:#e4e2ea;display:grid;place-items:center;font-style:normal}
-.act .r{margin-left:auto;font-size:17px;color:#6b6575}
-.ph{box-sizing:content-box;width:393px;height:852px;max-width:none;max-height:none;border-width:8px;border-radius:58px;flex:none;transform-origin:top center}
-.ph::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;background:#000;border-radius:20px;z-index:5}
-.ph::after{content:"9:41";position:absolute;top:19px;left:38px;font:600 16px Inter,sans-serif;color:#150811;z-index:5}
-#v{padding-top:56px}
-.hero{margin-top:-56px;padding-top:62px}
-nav{margin-bottom:20px}
-.ls{position:absolute;inset:0;z-index:30;background:#150811 url(launchscreen.jpg) center/cover no-repeat;transition:opacity .4s}.ls.off{opacity:0;pointer-events:none}
-.mg{max-width:86%;padding:9px 12px;border-radius:16px;margin:6px 0;font-size:13px;line-height:1.45}.mg.u{margin-left:auto;background:#150811;color:#fff}.mg.a{background:rgba(255,255,255,.85)}
-#msgs{max-height:260px;overflow-y:auto}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.ring{background-clip:padding-box}
-@media(max-width:500px){:root{padding:0}body{padding:0;display:block}.ph{width:100vw!important;height:100dvh!important;border:0!important;border-radius:0!important;zoom:1!important}.ph::before,.ph::after{display:none}#v{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}.hero{margin-top:calc(-12px - env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px)}nav{margin-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Monify — My Finance Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inder&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --s: #FAF9F8;
+      --c: #150811;
+      --p: #AAAAFF;
+      --v: #623B70;
+      --d: #531245;
+      --t: #BEB8CD;
+      --bg-outer: #BEB8CD;
+      --card-bg: #FAF9F8;
+      --input-bg: #FAF9F8;
+      --border-col: #BEB8CD;
+      --text-main: #150811;
+      --text-sub: #623B70;
+    }
 
-.au{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;background:#ECEAF2;transition:opacity .3s}.au.off{opacity:0;pointer-events:none;visibility:hidden}
-.au{background:#ECEAF2;justify-content:center;align-items:center;padding:34px 22px}
-.au-top{flex:0 0 auto;width:100%;display:grid;place-items:center;padding:20px 18px 12px;background:transparent;border-radius:0}
-.au-top img{width:35%;max-width:150px;max-height:110px;object-fit:contain}.au-fb{font-size:28px;color:#150811}
-.au-bot{flex:0 0 auto;width:70%;max-width:280px;min-width:220px;padding:16px 0 22px;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
-.au-bot input{width:100%;padding:7px 10px;border-radius:12px}
-.au-bot .tabs{margin-bottom:6px}
-.au-bot .btn{margin-top:10px;box-shadow:0 8px 20px rgba(21,8,17,.12)}
-.nd{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:#d9822b}
-.av{font-size:18px;cursor:pointer}.gl{cursor:pointer;color:inherit;font-family:inherit}
-.dk{background:#150811!important;color:#faf9f8}.dk #v{background:#150811}.dk::after{color:#faf9f8!important}
-.dk h3,.dk .mut{color:#a398ab}.dk .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.08);box-shadow:none}
-.dk input,.dk select{background:rgba(255,255,255,.08);color:#faf9f8;border-color:rgba(255,255,255,.12)}.dk select option,.dk select optgroup{color:#150811}
-.dk .chip{background:rgba(255,255,255,.1);color:#faf9f8}.dk .chip.on{background:#faf9f8;color:#150811}
-.dk .btn{background:#AAAAFF;color:#150811}.dk .btn.s{background:rgba(255,255,255,.1);color:#faf9f8}
-.dk nav{background:rgba(255,255,255,.1)}.dk nav button{color:#faf9f8}.dk nav button.on{background:#faf9f8;color:#150811}
-.dk .ex>div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1)}.dk .ex input{background:none}.dk .ex>button{background:#623B70}
-.dk .act i{background:#2d1b32}.dk .mg.a{background:rgba(255,255,255,.12)}.dk .mg.u{background:#AAAAFF;color:#150811}
-.dk .ring div{background:#231427}.dk .bar{background:rgba(255,255,255,.15)}.dk .sw{background:rgba(255,255,255,.25)}.dk .sw.on{background:#AAAAFF}.dk .sw.on::after{background:#150811}
-.dk .toast{background:#faf9f8;color:#150811}.dk .hero{background:linear-gradient(165deg,#623B70,#3a1f45)}.dk .hero .big,.dk .hero .mut,.dk .hero .row{color:#faf9f8}.dk .hero .chip{color:#cfc9e8;background:none}.dk .hero .chip.on{background:#faf9f8;color:#150811}
-.dk .gl,.dk .pill{background:rgba(255,255,255,.15)}.dk .au,.dk .au-bot{background:#150811}.dk .au-top{background:transparent}.dk .au-fb{color:#faf9f8}
-.dk .au-bot input{background:rgba(255,255,255,.08);color:#faf9f8;border-color:rgba(255,255,255,.12)}
-.dk .nd{border:0}
-@media(max-width:500px){.au{padding:calc(env(safe-area-inset-top,0px) + 24px) 22px calc(env(safe-area-inset-bottom,0px) + 24px)}.au-top{padding:12px 18px 8px}.au-top img{width:35%;max-width:135px}.au-bot{width:82%;max-width:320px}}
-</style></head><body>
-<div class="ph" id="ph"><div id="v"></div>
-<nav id="nav"></nav><div class="toast" id="t"></div>
-<div class="au" id="au"></div>
-<div class="ls" id="ls"></div></div>
-<script>
-const R={USD:1,KRW:1328.9,VND:25400,EUR:.92},SY={USD:'$',KRW:'₩',VND:'₫',EUR:'€'};
-const f=(n,c)=>{const d=c==='USD'||c==='EUR'?2:0;return(n<0?'-':'')+SY[c]+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
-const U=(v,c)=>v/R[c],$=s=>document.querySelector(s);
-/* ---------- i18n (UI chrome; body text falls back to English) ---------- */
-const K='home,send,spend,goals,ai,signin,signup,id,pw,name,dob,phone,email,profile,theme,light,dark,lang,logout,search,notifs,hello,back'.split(',');
-const L={en:'Home|Send|Spend|Goals|AI|Sign in|Sign up|User ID|Password|Full name|Date of birth|Phone|Email|Profile|Theme|Light|Dark|Language|Log out|Search|Notifications|Hello|Back',
-ko:'홈|송금|소비|목표|AI|로그인|회원가입|아이디|비밀번호|이름|생년월일|전화번호|이메일|프로필|테마|라이트|다크|언어|로그아웃|검색|알림|안녕하세요|뒤로',
-ru:'Главная|Перевод|Расходы|Цели|AI|Войти|Регистрация|ID|Пароль|Полное имя|Дата рождения|Телефон|Эл. почта|Профиль|Тема|Светлая|Тёмная|Язык|Выйти|Поиск|Уведомления|Привет|Назад',
-be:'Галоўная|Пераказ|Выдаткі|Мэты|AI|Увайсці|Рэгістрацыя|ID|Пароль|Поўнае імя|Дата нараджэння|Тэлефон|Эл. пошта|Профіль|Тэма|Светлая|Цёмная|Мова|Выйсці|Пошук|Апавяшчэнні|Прывітанне|Назад',
-uz:'Bosh sahifa|O‘tkazma|Xarajat|Maqsad|AI|Kirish|Ro‘yxatdan o‘tish|ID|Parol|To‘liq ism|Tug‘ilgan sana|Telefon|Email|Profil|Mavzu|Yorug‘|Qorong‘i|Til|Chiqish|Qidiruv|Bildirishnomalar|Salom|Orqaga',
-vi:'Trang chủ|Chuyển tiền|Chi tiêu|Mục tiêu|AI|Đăng nhập|Đăng ký|ID|Mật khẩu|Họ tên|Ngày sinh|Số điện thoại|Email|Hồ sơ|Giao diện|Sáng|Tối|Ngôn ngữ|Đăng xuất|Tìm kiếm|Thông báo|Xin chào|Quay lại',
-zh:'首页|汇款|支出|目标|AI|登录|注册|用户ID|密码|姓名|出生日期|电话|邮箱|个人资料|主题|浅色|深色|语言|退出登录|搜索|通知|你好|返回'};
-const LN={en:'English',ko:'한국어',ru:'Русский',be:'Беларуская',uz:'Oʻzbekcha',vi:'Tiếng Việt',zh:'中文'};
-const TR={};for(const k in L){TR[k]={};L[k].split('|').forEach((s,i)=>TR[k][K[i]]=s)}
-let lang='en',theme='light';try{lang=localStorage.getItem('mf_lang')||'en';theme=localStorage.getItem('mf_theme')||'light'}catch(e){}
-const t=k=>TR.en[k]||k;
-/* ---------- auth (session only: cleared when the tab is closed) ---------- */
-const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
-const TEST={Monify:{pw:'828282',name:'Madina Karimova',dob:'1999-05-14',phone:'+82 10-1234-5678',email:'madina@monify.app'}};
-const users=()=>{let u={};try{u=JSON.parse(ss.get('mf_users')||'{}')}catch(e){}return Object.assign({},TEST,u)};
-let me=ss.get('mf_user');if(me&&!users()[me])me=null;
-let mode='in';
-function authH(){const up=mode==='up',inp=(i,p,ty)=>`<input id="${i}" placeholder="${p}" type="${ty||'text'}" autocomplete="off">`;
-return`<div class="au-top"><img src="logo.png" alt="Monify" onerror="this.outerHTML='<b class=&quot;au-fb&quot;>Monify</b>'"></div>
-<div class="au-bot"><div class="tabs" style="justify-content:center"><button class="chip ${up?'':'on'}" onclick="mode='in';authR()">${t('signin')}</button><button class="chip ${up?'on':''}" onclick="mode='up';authR()">${t('signup')}</button></div>
-${up?inp('rn',t('name'))+inp('rd',t('dob'),'date')+inp('rp',t('phone'),'tel')+inp('re',t('email'),'email'):''}
-${inp('lu',t('id'))}${inp('lp',t('pw'),'password')}
-<div class="wn" id="ae" style="font-size:12px;min-height:16px"></div>
-<button class="btn" onclick="${up?'doUp()':'doIn()'}">${up?t('signup'):t('signin')}</button></div>`}
-function authR(){$('#au').innerHTML=authH();$('#au').querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')mode==='up'?doUp():doIn()})}
-function aerr(m){$('#ae').textContent=m}
-function doIn(){const u=$('#lu').value.trim(),p=$('#lp').value,x=users()[u];if(!x||x.pw!==p)return aerr('Wrong ID or password.');login(u)}
-function doUp(){const u=$('#lu').value.trim(),p=$('#lp').value;if(!u||!p)return aerr('Enter an ID and password.');if(users()[u])return aerr('This ID already exists.');
-let o={};try{o=JSON.parse(ss.get('mf_users')||'{}')}catch(e){}o[u]={pw:p,name:$('#rn').value.trim()||u,dob:$('#rd').value||'—',phone:$('#rp').value.trim()||'—',email:$('#re').value.trim()||'—'};ss.set('mf_users',JSON.stringify(o));login(u)}
-function login(u){me=u;ss.set('mf_user',u);S.st='txn';S.tab='home';$('#au').classList.add('off');$('#nav').style.display='';go();$('#v').scrollTop=0}
-function logout(){me=null;ss.del('mf_user');S.tab='home';S.last='home';showLS(()=>{mode='in';authR();$('#au').classList.remove('off');$('#nav').style.display='none';$('#v').innerHTML=''})}
-function showLS(cb){const l=$('#ls');l.classList.remove('off');l.style.display='';setTimeout(()=>{cb&&cb();l.classList.add('off');setTimeout(()=>l.style.display='none',450)},2000)}
-/* ---------- data ---------- */
-const A=[{n:'Bank of America',c:'USD',v:12500,k:'Overseas'},{n:'Kookmin Bank',c:'KRW',v:3120000,k:'Open Banking'},{n:'Hana Bank',c:'KRW',v:1200000,k:'Open Banking'},{n:'Vietcombank',c:'VND',v:85000000,k:'Overseas'}];
-const NAMES=['Minsu','Anna','Linh'];
-const CL=['#AAAAFF','#623B70','#BEB8CD','#531245','#8f8be8','#d9822b'];
-let INC=3000000;
-let J=[{n:'Necessities',amt:1650000,cats:['Rent','Food','Transport & phone','Utilities']},{n:'Financial Freedom',amt:300000,cats:['ETF','Stablecoin']},{n:'Long-term Savings',amt:300000,cats:['Savings account','Big purchases']},{n:'Education',amt:300000,cats:['Tuition','Books','Online courses']},{n:'Play',amt:300000,cats:['Dining out','Shopping','Hobbies']},{n:'Give',amt:150000,cats:['Gifts','Donations','Family back home']}];
-const E=[[0,'Rent',700000],[0,'Food',420000],[0,'Transport & phone',110000],[0,'Utilities',70000],[1,'ETF',150000],[2,'Savings account',200000],[3,'Online courses',90000],[4,'Dining out',160000],[4,'Shopping',70000],[5,'Family back home',100000]];
-const S={tab:'home',last:'home',st:'txn',txKind:'domestic',cur:'TOTAL',lock:5000,st:'txn',amt:1000000,rc:'KRW',atm:-1,edit:0,per:1,scan:0,trip:false,tc:'Vietnam',tgt:1335,rate:1328.9,alert:0,fired:0,q:'',
-pay:[{w:0,a:30000,c:'KRW'},{w:1,a:25,c:'USD'},{w:2,a:200000,c:'VND'}],
-subs:[['Coupang Wow',7890,'KRW',1],['Netflix',17,'USD',1],['ChatGPT',20,'USD',1]],
-goals:[{n:'Japan trip',ico:'✈',amt:5000000,saved:2100000,due:'2027-03'},{n:'Tuition',ico:'🎓',amt:6000000,saved:3300000,due:'2027-02'}],
-notes:[['Visa balance is safely above your locked amount','Today'],['Savings account matures in 23 days','Yesterday'],['USD/KRW moved +0.4% this week','2 days ago']],
-msgs:[['a','Hi! Ask me about your assets, visa balance, exchange rate, spending or goals. Type "alert 1350" to set a rate alert.']]};
-const FE=[['Dual balance overview','home'],['Open banking & savings','home'],['Visa balance lock','home'],['Remittance limit, documents & tax radar','home'],['One-touch remittance comparison','send'],['Multi-currency QR transfer','send'],['Multi-currency group split','send'],['Global ATM & exchange finder','send'],['6 jars budget','spend'],['Cash-flow analysis','spend'],['AI receipt scan','spend'],['Subscription manager','spend'],['Goal saving & split-rate savings','goal'],['Travel / going-home mode','goal'],['AI rate timing & health score','ai']];
-const tot=()=>A.reduce((s,a)=>s+U(a.v,a.c),0);
-const SP=()=>J.map((_,i)=>E.filter(e=>e[0]===i).reduce((s,e)=>s+e[2],0));
-const set=(k,v)=>{S[k]=v;go()};
-const sw=(on,fn)=>`<button class="sw ${on?'on':''}" onclick="${fn}" aria-label="toggle"></button>`;
-function toast(m){const e=$('#t');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
-const open=p=>{if(!['search','notif','prof'].includes(S.tab))S.last=S.tab;S.tab=p;if(p==='send'&&!S.st)S.st='txn';S.q='';go();$('#v').scrollTop=0};
-const bk=()=>{S.tab=S.last;go();$('#v').scrollTop=0};
-const tb=()=>`<div class="row" style="margin-bottom:12px"><button class="av" style="cursor:pointer" onclick="open('prof')">${me?me[0].toUpperCase():'M'}</button><div class="row" style="gap:8px"><button class="gl" onclick="open('search')" aria-label="search">⌕</button><button class="gl" onclick="open('notif')" aria-label="notifications" style="position:relative">🔔<i class="nd"></i></button></div></div>`;
-const fn=()=>(users()[me]||TEST.Monify).name.split(' ')[0];
-const back=h=>`<div class="row" style="justify-content:flex-start;gap:10px;margin-bottom:8px"><button class="gl" onclick="bk()" aria-label="back">‹</button><h2 style="margin:0">${h}</h2></div>`;
-/* ---------- views ---------- */
-const V={
-home(){const T=tot(),c=S.cur==='TOTAL'?'USD':S.cur,sh=T*R[c],safe=T>=S.lock,used=18400;
-return`<div class="hero"><div class="row"><div class="row" style="justify-content:flex-start;gap:12px"><button class="av" style="cursor:pointer" onclick="open('prof')">${me[0].toUpperCase()}</button><div><div style="font-size:13px">${t('hello')},</div><div style="font-size:20px;font-weight:600">${fn()}</div></div></div><div class="row" style="gap:8px"><button class="gl" style="cursor:pointer" onclick="open('search')" aria-label="search">⌕</button><button class="gl" style="cursor:pointer;position:relative" onclick="open('notif')" aria-label="notifications">🔔<i class="nd"></i></button></div></div>
-<div class="chips" style="margin-top:12px">${['TOTAL','USD','KRW','VND','EUR'].map(x=>`<button class="chip ${S.cur===x?'on':''}" onclick="set('cur','${x}')">${x}</button>`).join('')}</div>
-<div class="mut" style="text-align:center;margin-top:12px">Total assets · converted via stablecoin (USDT)</div>
-<div class="big">${f(sh,c)}</div>
-<div class="mut" style="text-align:center">vs. last month <span class="pill"><span style="color:#7a78e8">▲</span> 5.7%</span></div></div>
-<h3>Exchange</h3><div class="ex"><div><span class="mut">USD</span><input type="number" value="${S.ex||1}" onchange="set('ex',+this.value||1)"></div><button onclick="toast('USD ⇄ VND')">⇄</button><div style="text-align:right"><span class="mut">VND</span><div style="font-size:22px;padding:2px 0">${((S.ex||1)*R.VND).toLocaleString('en-US')}</div></div></div>
-<h3>Dual balance <span class="mut">(original currency · converted)</span></h3>
-${A.map(a=>`<div class="card row"><div><b>${a.n}</b><div class="mut">${a.c} · ${a.k}</div></div><div style="text-align:right"><b>${f(a.v,a.c)}</b><div class="mut">≈ ${f(U(a.v,a.c)*R[c],c)}</div></div></div>`).join('')}
-<h3>Open banking & savings</h3><div class="card"><div class="row"><span>Kookmin Youth Savings</span><b class="wn">D-23</b></div><div class="mut" style="margin-top:6px">Maturity alert is sent before the due date · Domestic accounts via Open Banking, overseas accounts added manually</div></div>
-<h3>Visa balance safeguard</h3>
-<div class="card"><div class="row"><span>${safe?'<span class="ok">● Safe</span>':'<span class="wn">● Below threshold</span>'}</span>${sw(1,"toast('Lock stays on until your visa is extended')")}</div>
-<div class="mut" style="margin:8px 0">Locked: <b>${f(S.lock,'USD')}</b> · Free to spend: <b>${f(Math.max(0,T-S.lock),'USD')}</b></div>
-<input type="range" min="2000" max="15000" step="500" value="${S.lock}" onchange="set('lock',+this.value)">
-${T-S.lock<2000&&safe?'<div class="wn" style="margin-top:8px;font-size:12px">⚠ Balance is close to the threshold</div>':''}${!safe?'<div class="wn" style="margin-top:8px;font-size:12px">⚠ Balance is below the visa requirement. Stop spending.</div>':''}</div>
-<h3>Remittance limit · Tax radar</h3>
-<div class="card"><div class="row"><span>Annual no-proof limit</span><b>${f(used,'USD')} / $50,000</b></div><div class="bar"><i style="width:${used/500}%"></i></div><div class="mut" style="margin-top:8px">Remaining ${f(50000-used,'USD')} · Income tax filing in May: D-160</div>
-<button class="btn s" onclick="toast('Required: passport, ARC, proof of remittance purpose')">View documents needed before sending</button></div>`},
+    body.dark-mode {
+      --bg-outer: #150811;
+      --card-bg: #22101D;
+      --input-bg: #150811;
+      --border-col: #623B70;
+      --text-main: #FAF9F8;
+      --text-sub: #BEB8CD;
+    }
 
-send(){const tabs=[['txn','Transaction'],['cmp','Compare'],['qr','QR'],['grp','Split'],['atm','ATM']];let b='';
-if(S.st==='txn'){const kind=S.txKind||'domestic';
-b=`<div class="tabs"><button class="chip ${kind==='domestic'?'on':''}" onclick="S.txKind='domestic';go()">Domestic transfer</button><button class="chip ${kind==='international'?'on':''}" onclick="S.txKind='international';go()">International transfer</button></div>
-<div class="card"><div class="mut">Amount to send</div><div class="ex" style="margin-top:7px"><div><span class="mut">${kind==='domestic'?'KRW':'Sending currency'}</span><input id="txAmount" type="number" min="1" placeholder="0" value="${S.txAmount||''}"></div><button onclick="toast('Currency selection')">⇄</button></div>
-<div class="mut" style="margin-top:8px">${kind==='domestic'?'Transfer within Korea':'Send money to an overseas bank account'}</div></div>
-<div class="card"><h3 style="margin-top:0">Recipient details</h3><div class="mut">Bank name</div><input id="txBank" placeholder="Enter bank name" value="${S.txBank||''}" style="margin-top:6px">
-<div class="mut" style="margin-top:10px">Account number</div><input id="txAccount" inputmode="numeric" placeholder="Enter account number" value="${S.txAccount||''}" style="margin-top:6px">
-<div class="mut" style="margin-top:10px">Account holder name</div><input id="txName" placeholder="Enter recipient's full name" value="${S.txName||''}" style="margin-top:6px">
-${kind==='international'?`<div class="mut" style="margin-top:10px">Destination country</div><select id="txCountry" style="margin-top:6px"><option>Vietnam</option><option>South Korea</option><option>Uzbekistan</option><option>Belarus</option><option>China</option><option>Other</option></select>`:''}
-<button class="btn" onclick="submitTransfer()">Continue</button><div class="mut" style="margin-top:8px">Review the recipient and transfer details before confirming</div></div>
-<h3>More transfer services</h3>`}
-if(S.st==='cmp'){const P=[['SentBe',5000,.006,'1–2 hours'],['Hanpass',3000,.008,'Same day'],['Stablecoin route',2000,.003,'10 minutes']].map(p=>({n:p[0],t:p[3],fee:p[1],get:(S.amt-p[1])*R.VND/R.KRW*(1-p[2])})).sort((a,b)=>b.get-a.get);
-b=`<div class="card"><div class="mut">Amount to send (KRW)</div><input type="number" value="${S.amt}" onchange="set('amt',Math.max(10000,+this.value))"><div class="mut" style="margin-top:8px">To: Vietnam (VND) · 1 KRW = ${(R.VND/R.KRW).toFixed(2)} VND</div></div>
-${P.map((p,i)=>`<div class="card ${i?'':'best'}"><div class="row"><b>${p.n}</b>${i?'':'<span class="bdg" style="background:var(--pb);color:#150811">Cheapest</span>'}</div><div class="row" style="margin-top:6px"><span class="mut">Fee ${f(p.fee,'KRW')} · ${p.t}</span><b>${f(p.get,'VND')}</b></div></div>`).join('')}
-<button class="btn" onclick="toast('Transfer requested via ${P[0].n} (non-custodial)')">Send with the cheapest route</button><div class="mut" style="margin-top:8px">※ Connected through licensed remittance APIs. Monify never holds your funds.</div>`}
-if(S.st==='qr'){const g=[...Array(225)].map((_,i)=>{const x=i%15,y=(i/15)|0,e=(x<5&&y<5)||(x>9&&y<5)||(x<5&&y>9);return`<i class="${e?(x%4==2&&y%4==2?'':(x==0||y==0||x==4||y==4||x==10||x==14||y==14||y==10?'':'o')):((x*7+y*13+x*y)%3?'':'o')}"></i>`}).join('');
-b=`<div class="card" style="text-align:center"><div class="mut">My personal QR · friends scan it to pay you instantly</div><div class="qr">${g}</div><div class="mut">Receive in</div><div class="chips" style="margin-top:6px">${['KRW','USD','VND'].map(x=>`<button class="chip ${x===S.rc?'on':''}" onclick="set('rc','${x}')">${x}</button>`).join('')}</div></div>
-<button class="btn" onclick="toast('Scanning QR with camera…')">Scan QR to send</button><button class="btn s" onclick="toast('Sender pays in KRW, receiver gets ${S.rc}')">Check how it's received</button>`}
-if(S.st==='grp'){const k=p=>p.a/R[p.c]*R.KRW,T=S.pay.reduce((s,p)=>s+k(p),0),sh=T/3;
-const net=NAMES.map((_,i)=>S.pay.filter(p=>p.w===i).reduce((s,p)=>s+k(p),0)-sh),d=[],cr=net.map((v,i)=>[i,v]).filter(x=>x[1]>1),db=net.map((v,i)=>[i,-v]).filter(x=>x[1]>1);
-db.forEach(x=>{cr.forEach(y=>{const m=Math.min(x[1],y[1]);if(m>1){d.push(`${NAMES[x[0]]} → ${NAMES[y[0]]} ${f(Math.round(m),'KRW')}`);x[1]-=m;y[1]-=m}})});
-b=`<div class="sub">Everyone paid in a different currency? Enter it as is, Monify converts at live rates.</div>${S.pay.map(p=>`<div class="card row"><span><b>${NAMES[p.w]}</b> paid</span><span>${f(p.a,p.c)} <span class="mut">≈ ${f(Math.round(k(p)),'KRW')}</span></span></div>`).join('')}
-<div class="card"><div class="g2"><select id="gw">${NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select><select id="gc">${['KRW','USD','VND'].map(x=>`<option>${x}</option>`).join('')}</select></div><input id="ga" type="number" placeholder="Amount" style="margin-top:8px"><button class="btn s" onclick="addPay()">Add payment</button></div>
-<div class="card best"><div class="mut">Total ${f(Math.round(T),'KRW')} · Per person ${f(Math.round(sh),'KRW')}</div>${d.length?d.map(x=>`<div style="margin-top:6px"><b>${x}</b></div>`).join(''):'<div class="ok" style="margin-top:6px">Nothing to settle</div>'}</div>
-<button class="btn" onclick="toast('Settlement request sent')">Send settlement request</button>`}
-if(S.st==='atm'){const Lx=[['KB Kookmin ATM (Myeongdong)','180m','24h · foreign cards OK','Fee $3'],['Best-rate exchange (Myeongdong Exit 8)','320m','09:00–18:00','90% rate preference'],['Shinhan Global ATM','450m','24h · Visa/Mastercard','Fee $2.5']];
-b=`<div class="card" style="height:110px;background:linear-gradient(135deg,#623B70,#AAAAFF);display:grid;place-items:center"><span style="color:#fff;font-size:12px">Map around your location (Myeongdong)</span></div>${Lx.map((l,i)=>`<div class="card" onclick="set('atm',${S.atm===i?-1:i})" style="cursor:pointer"><div class="row"><b>${l[0]}</b><span class="mut">${l[1]}</span></div>${S.atm===i?`<div class="mut" style="margin-top:6px">${l[2]} · ${l[3]}</div><button class="btn s" onclick="event.stopPropagation();toast('Starting directions')">Directions</button>`:''}</div>`).join('')}`}
-return`<h2>Send</h2><div class="tabs">${tabs.map(x=>`<button class="chip ${S.st===x[0]?'on':''}" onclick="set('st','${x[0]}')">${x[1]}</button>`).join('')}</div>${b}`},
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
 
-spend(){const sp=SP(),ts=sp.reduce((a,b)=>a+b,0),al=J.reduce((s,j)=>s+j.amt,0);
-if(S.edit)return`<h2>Edit 6 jars</h2><div class="sub">Set each jar's name, categories and amount</div>
-<div class="card"><div class="mut">Monthly income (KRW)</div><input id="inc" type="number" value="${INC}"></div>
-${J.map((j,i)=>`<div class="card"><div class="mut">Jar ${i+1}</div><input id="jn${i}" value="${j.n}"><div class="mut" style="margin-top:8px">Amount (KRW) · ${INC?Math.round(j.amt/INC*100):0}%</div><input id="ja${i}" type="number" value="${j.amt}"><div class="mut" style="margin-top:8px">Categories (comma separated)</div><input id="jc${i}" value="${j.cats.join(', ')}"></div>`).join('')}
-<button class="btn" onclick="saveJ()">Save</button><button class="btn s" onclick="set('edit',0)">Cancel</button>`;
-let g=0;const cg=ts?J.map((_,i)=>{const a=g;g+=sp[i]/ts*360;return`${CL[i]} ${a}deg ${g}deg`}).join(','):'#ffffff55 0 360deg';
-const tp=sp.map((v,i)=>[v/(J[i].amt||1),i]).sort((a,b)=>b[0]-a[0])[0],sr=INC?Math.round((INC-ts)/INC*100):0;
-const pers=[['1W',.25],['1M',1],['3M',3],['6M',6],['1Y',12]],n=pers.find(p=>p[1]===S.per)||pers[1];
-const bars=[...Array(6)].map((_,i)=>[INC*n[1]*(.8+.12*((i*5)%4)),INC*n[1]*(.7+.1*((i*3)%5))]);
-const subT=S.subs.filter(s=>s[3]).reduce((a,s)=>a+s[1]/R[s[2]]*R.KRW,0);
-return`<div class="row"><h2>${t('spend')} · 6 jars</h2><button class="chip on" onclick="set('edit',1)">✎ Edit</button></div><div class="sub">Income is split into 6 jars the moment it arrives</div>
-<div class="card"><b>Financial analysis</b><div class="ring" style="background:conic-gradient(${cg})"><div style="font-size:15px">${f(ts,'KRW')}</div></div>
-${J.map((j,i)=>`<div class="row" style="margin:4px 0;font-size:13px"><span><i class="dot" style="background:${CL[i]}"></i>${j.n}</span><span>${ts?Math.round(sp[i]/ts*100):0}%</span></div>`).join('')}
-<div class="g2" style="margin-top:10px"><div><div class="mut">Income</div><b>${f(INC,'KRW')}</b></div><div><div class="mut">Total spent</div><b>${f(ts,'KRW')}</b></div><div><div class="mut">Savings rate</div><b class="${sr>=20?'ok':'wn'}">${sr}%</b></div><div><div class="mut">Allocated</div><b class="${al===INC?'ok':'wn'}">${f(al,'KRW')}</b></div></div>
-<div class="mut" style="margin-top:8px">${al!==INC?'⚠ Jar total differs from income. ':''}${tp&&tp[0]>.9?`⚠ "${J[tp[1]].n}" has used ${Math.round(tp[0]*100)}% of its budget.`:'You are within budget.'}</div></div>
-${J.map((j,i)=>{const p=sp[i]/(j.amt||1)*100,cs={};E.filter(e=>e[0]===i).forEach(e=>cs[e[1]]=(cs[e[1]]||0)+e[2]);return`<div class="card"><div class="row"><b><i class="dot" style="background:${CL[i]}"></i>${j.n} <span class="mut">${INC?Math.round(j.amt/INC*100):0}%</span></b><span>${f(sp[i],'KRW')} / ${f(j.amt,'KRW')}</span></div><div class="bar"><i class="${p>90?'w':''}" style="width:${Math.min(100,p)}%"></i></div>${Object.entries(cs).map(c=>`<div class="row mut" style="margin-top:5px"><span>${c[0]}</span><span>${f(c[1],'KRW')}</span></div>`).join('')}<div class="mut" style="margin-top:6px">Categories: ${j.cats.join(' · ')}</div></div>`}).join('')}
-<div class="card"><div class="mut">Log an expense</div><select id="eb" style="margin-top:6px">${J.map((j,i)=>`<optgroup label="${j.n}">${j.cats.map(c=>`<option value="${i}|${c}">${c}</option>`).join('')}</optgroup>`).join('')}</select><div class="g2" style="margin-top:8px"><input id="ea" type="number" placeholder="Amount"><select id="ec">${['KRW','USD','VND'].map(x=>`<option>${x}</option>`).join('')}</select></div><button class="btn" onclick="addExp()">Add expense</button>
-<button class="btn s" onclick="scan()">${S.scan===1?'AI is reading your receipt…':'📷 Scan receipt (Korean · English · your language)'}</button></div>
-<h3>Cash-flow by period</h3><div class="chips">${pers.map(p=>`<button class="chip ${S.per===p[1]?'on':''}" onclick="set('per',${p[1]})">${p[0]}</button>`).join('')}</div>
-<div class="card"><div class="cols">${bars.map(b=>`<div class="${b[1]>b[0]?'x':''}" style="height:${Math.min(100,b[1]/INC/n[1]*70)}%"></div>`).join('')}</div><div class="mut" style="margin-top:8px"><span style="color:var(--warn)">●</span> Highlights when spending exceeded income</div></div>
-<h3>Subscriptions · ${f(Math.round(subT),'KRW')}/mo</h3>${S.subs.map((s,i)=>`<div class="card row"><div><b>${s[0]}</b><div class="mut">${f(s[1],s[2])} · reminder 24h before billing</div></div>${sw(s[3],`togSub(${i})`)}</div>`).join('')}`},
+    body {
+      background: var(--bg-outer);
+      font-family: Inder, "Noto Sans KR", "Noto Sans SC", "Noto Sans", "Segoe UI", system-ui, sans-serif;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      transition: background 0.25s, color 0.25s;
+    }
 
-goal(){const M=S.goals.map(g=>{const mo=Math.max(1,Math.round((new Date(g.due+'-28')-new Date())/2.63e9));return[mo,Math.max(0,Math.ceil((g.amt-g.saved)/mo))]}),tn=M.reduce((s,m)=>s+m[1],0);
-return`<h2>${t('goals')}</h2><div class="sub">Big goals are bought gradually, on the days the rate is good</div>
-${S.goals.map((g,i)=>{const p=Math.min(100,g.saved/g.amt*100);return`<div class="card ${i?'':'best'}"><div class="row"><b>${g.ico} ${g.n}</b><span class="mut">Due ${g.due}</span></div><div class="big" style="font-size:24px;text-align:left">${f(g.saved,'KRW')} <span class="mut">/ ${f(g.amt,'KRW')}</span></div><div class="bar"><i style="width:${p}%"></i></div><div class="row mut" style="margin-top:6px"><span>Remaining ${f(g.amt-g.saved,'KRW')}</span><b>${p.toFixed(0)}%</b></div><div class="mut" style="margin-top:6px">Save ${f(M[i][1],'KRW')} / month (${M[i][0]} months)</div>
-<div class="g2" style="margin-top:8px"><input id="gi${i}" type="number" placeholder="Add savings"><input type="number" value="${g.amt}" onchange="S.goals[${i}].amt=Math.max(100000,+this.value);go()" aria-label="Goal amount"></div><button class="btn s" onclick="addG(${i})">Add to savings</button></div>`}).join('')}
-<div class="card"><b>Split-rate saving suggestion</b><div class="mut" style="margin:6px 0">Convert ${f(Math.round(tn/4),'KRW')} to USDT each time the rate is favourable (${f(tn,'KRW')} per month in total)</div></div>
-<h3>Going home / travel mode</h3><div class="card"><div class="row"><div><b>Travel mode</b><div class="mut">Keeps trip spending apart from daily living costs</div></div>${sw(S.trip,"S.trip=!S.trip;go()")}</div>
-${S.trip?`<select style="margin-top:10px" onchange="set('tc',this.value)">${['Vietnam','Uzbekistan','Belarus','Japan'].map(x=>`<option ${x===S.tc?'selected':''}>${x}</option>`).join('')}</select><div class="ok" style="margin-top:8px;font-size:13px">● Travelling in ${S.tc} · spending is tracked in a separate budget</div>`:''}</div>`},
+    /* Khung điện thoại iPhone 16 (393 x 852) */
+    #app {
+      width: 100%;
+      max-width: 393px;
+      height: 100dvh;
+      max-height: 852px;
+      background: var(--s);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      color: var(--text-main);
+    }
 
-ai(){const T=tot(),sp=SP(),ts=sp.reduce((a,b)=>a+b,0),safe=T>=S.lock,act=S.subs.filter(s=>s[3]).length,gp=S.goals.reduce((s,g)=>s+g.saved/g.amt,0)/S.goals.length,sr=INC?(INC-ts)/INC:0;
-const sc=Math.min(100,Math.round(30+(safe?25:0)+Math.min(25,Math.max(0,sr)*60)+(act<=3?10:5)+gp*10));
-return`<h2>AI Assistant</h2><div class="sub">Reference analysis based on past data and your own settings</div>
-<div class="card"><div class="row"><b>Financial health score</b><b style="font-size:24px">${sc}<span class="mut">/100</span></b></div><div class="bar"><i style="width:${sc}%"></i></div><div class="mut" style="margin-top:8px">${safe?'● Visa balance safe':'⚠ Top up your visa balance first'} · ${act} subscriptions · goals ${Math.round(gp*100)}% on average</div><div class="mut" style="margin-top:6px">Weekly tip: ${sr<.2?'Try moving 5% more of your income into Long-term Savings.':'Great savings rate! Keep your visa lock topped up.'}</div></div>
-<div class="card"><div class="row"><div><b>Rate alert 🔔</b><div class="mut">Notify me when USD/KRW rises above my target</div></div>${sw(S.alert,"togAlert()")}</div>
-<div class="row" style="margin-top:8px"><span class="mut">Now</span><b id="rt">${S.rate.toFixed(1)}</b></div><div class="mut" style="margin:8px 0">Target rate: <b>${S.tgt}</b></div>
-<input type="range" min="1300" max="1400" step="1" value="${S.tgt}" onchange="S.tgt=+this.value;S.fired=0;go()"><div id="rs" class="mut" style="margin-top:8px"></div></div>
-<h3>Ask the AI</h3><div class="card"><div id="msgs">${msgsH()}</div>
-<div class="chips" style="margin:8px 0;justify-content:flex-start">${['Total assets','Visa balance','Exchange rate','Spending','Goals','Alert 1350'].map(x=>`<button class="chip" onclick="ask('${x}')">${x}</button>`).join('')}</div>
-<div class="g2" style="grid-template-columns:1fr auto"><input id="q" placeholder="Ask anything…" onkeydown="if(event.key==='Enter')ask()"><button class="chip on" onclick="ask()">Send</button></div></div>
-<div class="mut">※ AI features do not guarantee exact future exchange rates or legal compliance.</div>`},
+    body.dark-mode #app {
+      background: #150811;
+    }
 
-search(){const q=S.q.toLowerCase(),r=FE.filter(x=>!q||x[0].toLowerCase().includes(q));
-return`${back(t('search'))}<input id="sq" placeholder="${t('search')}…" value="${S.q.replace(/"/g,'&quot;')}" oninput="S.q=this.value;sr2()" autofocus><div id="sr" style="margin-top:10px">${srH(r)}</div>`},
-notif(){return`${back(t('notifs'))}${S.notes.map(n=>`<div class="card"><b>${n[0]}</b><div class="mut" style="margin-top:4px">${n[1]}</div></div>`).join('')}`},
-prof(){const u=users()[me]||{},row=(k,v)=>`<div class="card"><div class="mut">${({name:'Full name',dob:'Date of birth',phone:'Phone number',email:'Email address'})[k]||k}</div><b>${v}</b></div>`;
-return`${back('Profile')}<div style="text-align:center;margin:8px 0 14px"><div class="av" style="width:72px;height:72px;font-size:28px;margin:0 auto 8px">${me[0].toUpperCase()}</div><b style="font-size:18px">${u.name}</b><div class="mut">@${me}</div></div>
-${row('name',u.name)}${row('dob',u.dob)}${row('phone',u.phone)}${row('email',u.email)}
-<div class="card"><div class="mut">Appearance</div><div class="chips" style="margin-top:8px"><button class="chip ${theme==='light'?'on':''}" onclick="setTheme('light')">☀ Light</button><button class="chip ${theme==='dark'?'on':''}" onclick="setTheme('dark')">☾ Dark</button></div></div>
-<div class="card"><div class="mut">App language preference</div><select style="margin-top:8px" onchange="setLang(this.value)">${Object.keys(LN).map(k=>`<option value="${k}" ${k===lang?'selected':''}>${LN[k]}</option>`).join('')}</select></div>
-<div class="mut" style="margin:8px 2px 4px">The main app interface remains in English. Your language preference is saved here.</div>
-<button class="btn" onclick="logout()">Log out</button>`}};
-const srH=r=>r.length?r.map(x=>`<div class="card row" style="cursor:pointer" onclick="S.tab='${x[1]}';go();$('#v').scrollTop=0"><span>${x[0]}</span><span class="mut">${t(x[1]==='goal'?'goals':x[1])} ›</span></div>`).join(''):'<div class="mut">No results</div>';
-function sr2(){const q=S.q.toLowerCase();$('#sr').innerHTML=srH(FE.filter(x=>x[0].toLowerCase().includes(q)))}
-function setTheme(x){theme=x;try{localStorage.setItem('mf_theme',x)}catch(e){}applyTheme();go()}
-function setLang(x){lang=x;try{localStorage.setItem('mf_lang',x)}catch(e){}document.documentElement.lang='en';go();toast('Language preference saved')}
-function applyTheme(){$('#ph').classList.toggle('dk',theme==='dark')}
-/* ---------- actions ---------- */
-const msgsH=()=>S.msgs.map(m=>`<div class="mg ${m[0]}">${m[1]}</div>`).join('');
-function drawM(){const m=$('#msgs');if(m){m.innerHTML=msgsH();m.scrollTop=m.scrollHeight}}
-function rs(){const e=$('#rs');if(e)e.innerHTML=S.alert?(S.rate>=S.tgt?'<span class="ok">● Target rate reached</span>':'○ '+(S.tgt-S.rate).toFixed(1)+' KRW to go · alert on'):'Alert is off'}
-function askPerm(){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}
-function togAlert(){S.alert=!S.alert;S.fired=0;if(S.alert)askPerm();go()}
-function ping(){const m='USD/KRW reached '+S.rate.toFixed(1)+' (target '+S.tgt+')';toast('🔔 '+m);S.notes.unshift([m,'Just now']);if('Notification' in window&&Notification.permission==='granted')try{new Notification('Monify',{body:m})}catch(e){}S.msgs.push(['a','🔔 '+m]);drawM()}
-setInterval(()=>{S.rate=Math.min(1400,Math.max(1300,S.rate+(Math.random()-.42)*2.5));const e=$('#rt');if(e)e.textContent=S.rate.toFixed(1);rs();if(S.alert){if(S.rate>=S.tgt&&!S.fired){S.fired=1;ping()}else if(S.rate<S.tgt-4)S.fired=0}},3000);
-function ans(q){const T=tot(),sp=SP(),ts=sp.reduce((a,b)=>a+b,0),t=q.toLowerCase(),n=q.match(/\d{4}(\.\d+)?/);
-if(/alert|notify/.test(t)&&n){S.tgt=Math.min(1400,Math.max(1300,Math.round(+n[0])));S.alert=1;S.fired=0;askPerm();go();return`Done. I'll alert you when USD/KRW reaches ${S.tgt} or higher.`}
-if(/asset|total|balance/.test(t)&&!/visa/.test(t))return`Your total assets are ${f(T,'USD')} (≈ ${f(T*R.KRW,'KRW')}).`;
-if(/visa/.test(t))return`Visa lock ${f(S.lock,'USD')} · free to spend ${f(Math.max(0,T-S.lock),'USD')}. ${T>=S.lock?'You are safe.':'You are below the threshold!'}`;
-if(/rate|exchange|usd/.test(t))return`USD/KRW is ${S.rate.toFixed(1)} now and your alert target is ${S.tgt}. Try: "alert 1350".`;
-if(/jar|spend|budget/.test(t)){const o=sp.map((v,i)=>[v/(J[i].amt||1),i]).sort((a,b)=>b[0]-a[0])[0];return`This month you spent ${f(ts,'KRW')} of ${f(INC,'KRW')}. "${J[o[1]].n}" is the most used jar (${Math.round(o[0]*100)}%).`}
-if(/goal|trip|japan|tuition/.test(t))return S.goals.map(g=>`${g.n}: ${f(g.saved,'KRW')} / ${f(g.amt,'KRW')} (${Math.round(g.saved/g.amt*100)}%)`).join('<br>');
-if(/send|remit|transfer/.test(t))return'Open the Send tab to compare SentBe, Hanpass and the stablecoin route. Right now the stablecoin route is the cheapest.';
-return'Ask me about assets, visa balance, exchange rate, spending, goals or remittance. Type "alert 1350" to set a rate alert.'}
-function ask(q){q=(q||$('#q').value).trim();if(!q)return;S.msgs.push(['u',q.replace(/</g,'&lt;')]);if($('#q'))$('#q').value='';drawM();setTimeout(()=>{S.msgs.push(['a',ans(q)]);drawM()},450)}
-function saveJ(){INC=Math.max(0,+$('#inc').value||0);J=J.map((j,i)=>{const c=$('#jc'+i).value.split(',').map(s=>s.trim()).filter(Boolean);return{n:$('#jn'+i).value.trim()||j.n,amt:Math.max(0,+$('#ja'+i).value||0),cats:c.length?c:j.cats}});
-for(let i=E.length-1;i>=0;i--){if(!J[E[i][0]].cats.includes(E[i][1]))E[i][1]=J[E[i][0]].cats[0]}S.edit=0;go();toast('6 jars saved')}
-function addExp(){const a=+$('#ea').value;if(!a)return toast('Enter an amount');const[j,c]=$('#eb').value.split('|');E.push([+j,c,Math.round(a/R[$('#ec').value]*R.KRW)]);go();toast('Expense added')}
-function scan(){if(S.scan)return;S.scan=1;go();setTimeout(()=>{S.scan=0;E.push([0,J[0].cats[1]||J[0].cats[0],8400]);go();toast('GS25 ₩8,400 → filed under '+J[0].n)},1300)}
-function submitTransfer(){const amount=+$('#txAmount').value,bank=$('#txBank').value.trim(),account=$('#txAccount').value.trim(),name=$('#txName').value.trim();if(!amount||amount<=0)return toast('Enter a valid transfer amount');if(!bank||!account||!name)return toast('Complete all recipient details');S.txAmount=amount;S.txBank=bank;S.txAccount=account;S.txName=name;toast('Transfer details saved. Review before confirming.')}
-function addPay(){const a=+$('#ga').value;if(!a)return toast('Enter an amount');S.pay.push({w:+$('#gw').value,a,c:$('#gc').value});go()}
-function addG(i){const a=+$('#gi'+i).value;if(!a)return toast('Enter an amount');const g=S.goals[i];g.saved=Math.min(g.amt,g.saved+a);go();toast(g.n+': savings added')}
-function togSub(i){S.subs[i][3]=!S.subs[i][3];go()}
-const TABS=[['home','⌂'],['send','⇄'],['spend','◔'],['goal','◎'],['ai','✦']];
-function go(){if(!me)return;const y=$('#v').scrollTop,pseudo=['search','notif','prof'].includes(S.tab);
-$('#v').innerHTML=(pseudo||S.tab==='home'?'':tb())+V[S.tab]();$('#v').scrollTop=y;rs();drawM();
-$('#nav').innerHTML=TABS.map(x=>`<button class="${S.tab===x[0]?'on':''}" onclick="S.tab='${x[0]}';go();$('#v').scrollTop=0"><b>${x[1]}</b>${t(x[0]==='goal'?'goals':x[0])}</button>`).join('')}
-function fit(){document.querySelector('.ph').style.zoom=innerWidth<=500?1:Math.min(1,(innerHeight-32)/868,(innerWidth-32)/409)}
-addEventListener('resize',fit);fit();applyTheme();document.documentElement.lang='en';
-/* ---------- boot: launch screen for 1s, then login (or home if session exists) ---------- */
-$('#nav').style.display='none';
-showLS(()=>{if(me){$('#au').classList.add('off');$('#nav').style.display='';go()}else{authR()}});
-</script></body></html>
+    @media (min-width: 480px) {
+      body { padding: 18px; }
+      #app {
+        border-radius: 55px;
+        border: 10px solid #150811;
+        box-shadow: 0 24px 60px rgba(21, 8, 17, 0.35);
+      }
+      body.dark-mode #app {
+        border-color: #623B70;
+      }
+      #app::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 112px;
+        height: 28px;
+        background: #150811;
+        border-radius: 20px;
+        z-index: 50;
+        pointer-events: none;
+      }
+    }
+
+    .num, .lbl, .sm {
+      font-family: "Arial Narrow", "Roboto Condensed", "Noto Sans", sans-serif;
+    }
+
+    /* Header trên cùng */
+    header.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 44px 16px 10px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-col);
+      position: relative;
+      z-index: 30;
+    }
+
+    @media (max-width: 479px) {
+      header.topbar { padding-top: 14px; }
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .brand-mini img {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--v);
+      color: var(--s);
+      border: 0;
+      border-radius: 99px;
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      max-width: 145px;
+    }
+
+    .profile-pill span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .avatar-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--p);
+      color: var(--c);
+      font-weight: 700;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      display: flex;
+      background: var(--v);
+      padding: 8px 4px 16px;
+    }
+
+    @media (max-width: 479px) {
+      nav { padding-bottom: 10px; }
+    }
+
+    nav button {
+      flex: 1;
+      background: none;
+      border: 0;
+      color: var(--t);
+      font: inherit;
+      font-size: 11px;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+
+    nav button.on {
+      color: var(--p);
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .dark { background: #150811; color: #FAF9F8; border: 1px solid #623B70; }
+    .vel { background: #623B70; color: #FAF9F8; border: 0; }
+    .deep { background: #531245; color: #FAF9F8; border: 0; }
+    .g1 { background: linear-gradient(135deg, #BEB8CD, #FAF9F8, #AAAAFF); color: #150811; border: 0; }
+    body.dark-mode .g1 { background: linear-gradient(135deg, #531245, #623B70, #150811); color: #FAF9F8; border: 1px solid #AAAAFF; }
+
+    .btn {
+      background: var(--p);
+      color: #150811;
+      border: 0;
+      border-radius: 99px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn.s { background: var(--v); color: #FAF9F8; }
+    .btn.danger { background: var(--d); color: #FAF9F8; width: 100%; }
+    .btn:disabled { background: var(--t); color: var(--v); cursor: not-allowed; }
+    .vel .btn, .deep .btn, .dark .btn { background: var(--p); color: #150811; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border-col);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font: inherit;
+      font-size: 13px;
+      background: var(--input-bg);
+      color: var(--text-main);
+      margin: 4px 0;
+    }
+
+    input[type=range] { padding: 0; accent-color: var(--v); }
+
+    h1 { font-size: 24px; }
+    h2 { font-size: 15px; margin: 14px 0 8px; }
+    a { color: var(--p); cursor: pointer; text-decoration: underline; }
+    body:not(.dark-mode) a { color: var(--v); }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    /* Chống tràn chữ ở thẻ ví Home */
+    .wallet-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wallet-left {
+      flex: 1 1 52%;
+      min-width: 0;
+    }
+
+    .wallet-name {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wallet-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wallet-right {
+      flex: 0 1 48%;
+      min-width: 0;
+      text-align: right;
+    }
+
+    .wallet-bal {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.25;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .bar {
+      height: 8px;
+      background: var(--t);
+      border-radius: 9px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .bar i { display: block; height: 100%; background: var(--p); }
+    .bar.w i { background: var(--d); }
+
+    .big { font-size: 28px; margin: 4px 0; word-break: break-word; }
+    .sm { font-size: 12px; color: var(--text-sub); }
+    .dark .sm, .vel .sm, .deep .sm { color: var(--t); }
+    .g1 .sm { color: #531245; }
+    body.dark-mode .g1 .sm { color: #BEB8CD; }
+
+    /* Launch Screen 2s */
+    .launch-wrap {
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .launch-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Login Screen: đồng bộ thiết kế Home, logo nhỏ 50%, ô nhập ngắn 30% căn giữa */
+    .auth-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      padding: 36px 20px 24px;
+      overflow-y: auto;
+      background: var(--s);
+    }
+    body.dark-mode .auth-screen {
+      background: #150811;
+    }
+    .auth-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 24px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(21, 8, 17, 0.08);
+    }
+    .auth-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    /* Logo nhỏ lại 50% so với 170px -> 85px */
+    .auth-logo-wrap img {
+      max-width: 85px;
+      max-height: 85px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+    /* Thanh nhập ID và mật khẩu ngắn lại 30% (width: 70%) và đặt ở giữa màn hình */
+    .auth-form-center {
+      width: 70%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .auth-form-center input {
+      text-align: left;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .pw {
+      position: relative;
+      width: 100%;
+    }
+    .pw a {
+      position: absolute;
+      right: 10px;
+      top: 14px;
+      font-size: 11px;
+    }
+
+    .tabs { display: flex; gap: 6px; overflow: auto; margin-bottom: 10px; }
+    .tabs .btn { padding: 7px 12px; white-space: nowrap; }
+    .best { border-color: var(--p); border-width: 2px; }
+
+    /* Segmented Tabs cho Transaction nội địa / quốc tế */
+    .seg-tabs {
+      display: flex;
+      background: var(--t);
+      padding: 4px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    body.dark-mode .seg-tabs {
+      background: #150811;
+      border: 1px solid #623B70;
+    }
+    .seg-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--c);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    body.dark-mode .seg-btn { color: #BEB8CD; }
+    .seg-btn.active {
+      background: var(--v);
+      color: #FAF9F8;
+    }
+
+    .bank-amt-box {
+      background: var(--s);
+      border: 1.5px solid var(--v);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    body.dark-mode .bank-amt-box {
+      background: #150811;
+    }
+    .bank-amt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bank-amt-row input {
+      border: 0;
+      background: transparent;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 4px 0;
+      margin: 0;
+      outline: none;
+    }
+    .bank-amt-row select {
+      width: auto;
+      margin: 0;
+      font-weight: 700;
+      background: var(--p);
+      color: #150811;
+      border: 0;
+    }
+
+    /* Nút trượt trái phải (Toggle Switch) */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      margin: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--t);
+      transition: .25s;
+      border-radius: 99px;
+    }
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FAF9F8;
+      transition: .25s;
+      border-radius: 50%;
+    }
+    .switch input:checked + .slider {
+      background-color: var(--p);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+      background-color: #150811;
+    }
+
+    /* Chat UI cho Tab Trợ lý AI */
+    .chat-box {
+      flex: 1;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border: 1px solid var(--border-col);
+      border-radius: 20px;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .chat-msgs {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--v);
+      color: #FAF9F8;
+      border-bottom-left-radius: 4px;
+    }
+    .msg.me {
+      align-self: flex-end;
+      background: var(--p);
+      color: #150811;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-bar {
+      display: flex;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-col);
+    }
+    .chat-bar input {
+      margin: 0;
+      flex: 1;
+    }
+    .chat-bar button {
+      padding: 8px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    window.MONIFY_API = ""; // Điền URL Google Apps Script Web App nếu muốn đồng bộ trực tiếp Google Sheet
+
+    const R = { KRW: 1400, VND: 25400, USD: 1, USDT: 1, EUR: 0.92, JPY: 150, RUB: 90, UZS: 12700, BYN: 3.27 };
+    const CUR = Object.keys(R), API = window.MONIFY_API || "";
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const f = (n, c) => (Math.abs(n) < 100 && n % 1 ? n.toFixed(2) : Math.round(n).toLocaleString("en-US")) + (c ? " " + c : "");
+    const cv = (a, x, y) => a / R[x] * R[y], cl = x => Math.max(0, Math.min(1, x));
+    const ld = k => JSON.parse(localStorage.getItem(k) || "null"), sv = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    const opt = d => CUR.map(c => `<option ${c == d ? "selected" : ""}>${c}</option>`).join(""), today = () => new Date().toISOString().slice(0, 10);
+
+    /* 7 Ngôn ngữ: Anh - Hàn - Nga - Belarus - Uzbek - Việt - Trung */
+    const LANGS = [
+      { code: "en", label: "English (Anh)" },
+      { code: "ko", label: "한국어 (Hàn)" },
+      { code: "ru", label: "Русский (Nga)" },
+      { code: "be", label: "Беларуская (Belarus)" },
+      { code: "uz", label: "Oʻzbekcha (Uzbek)" },
+      { code: "vi", label: "Tiếng Việt (Việt)" },
+      { code: "zh", label: "中文 (Trung)" }
+    ];
+
+    const I18N = {
+      en: {
+        nav: ["Home", "Send", "Spend", "Goals", "AI"],
+        profile: "Profile", language: "App Language", themeMode: "Dark Mode", logout: "Log out", backApp: "← Back",
+        fullName: "Full Name", dob: "Date of Birth", phone: "Phone Number", email: "Email", saveProfile: "Save Profile", saved: "Saved!",
+        loginTitle: "Sign In", userPh: "Username", passPh: "Password", showHide: "Show",
+        noAcc: "No account yet?", regNow: "Register now", regTitle: "Create Account", backLogin: "← Back to Sign In",
+        totalAsset: "Total Assets (incl. Savings)", wallets: "Wallets", addWallet: "+ Add Wallet",
+        edit: "Edit", del: "Delete", savings: "Savings Accounts", matured: "Matured D+",
+        visaGuard: "Visa Balance Guard", minBal: "Minimum required balance (KRW)", safe: "Safe", warn: "Warning: near threshold!", avail: "Available",
+        limit50k: "$50,000/yr FX Limit Radar", record: "+ Record", taxNote: "Reminder: May tax settlement/refund. For reference only.",
+        txTitle: "Transaction", txDomestic: "Domestic Transfer", txIntl: "International Transfer",
+        sendAmt: "Transfer Amount", bankName: "Bank Name", bankPh: "e.g., Toss Bank, KB, Vietcombank...",
+        accNum: "Account Number", accPh: "Enter recipient account number", sendNow: "Send Money Now",
+        txSuccess: "Transfer completed successfully!",
+        fxCmp: "International Transfer Comparison", best: "Best", fee: "Fee",
+        splitTitle: "Multi-Currency Group Split", directions: "Directions",
+        jarsTitle: "6 Jars Budget", monthInc: "Monthly Income (KRW)", spent: "Spent",
+        addExp: "Add Expense", amount: "Amount", travelExp: "Home-visit / Travel expense", save: "Save", scanDemo: "Scan Receipt (Demo)",
+        cashflow: "Cashflow Analytics", subs: "Recurring Subscriptions", addSub: "+ Add Plan",
+        travelMode: "Home-Visit / Travel Mode", travelDesc: "Separate trip expenses from daily living stats", travelSpent: "Trip spending",
+        goalsTitle: "Financial Goals", needMonth: "Monthly target", addGoal: "+ Add Goal",
+        aiTabChat: "AI Q&A Chat", aiTabRate: "FX Rate Radar",
+        aiWelcome: "Hello! Ask me anything about your multi-currency finances.",
+        aiPlaceholder: "Type a message...", send: "Send",
+        aiUnsupported: "This app currently does not support this feature.",
+        healthScore: "Financial Health Score", rateAlert: "Target FX Rate Alert", threshold: "Target rate", setAlert: "Set Alert",
+        reached: "TARGET REACHED", notReached: "not reached",
+        aiDisclaimer: "Analysis is for reference only based on historical data and does not guarantee future exchange rates."
+      },
+      ko: {
+        nav: ["홈", "송금", "소비", "목표", "AI 비서"],
+        profile: "프로필", language: "앱 언어", themeMode: "다크 모드", logout: "로그아웃", backApp: "← 돌아가기",
+        fullName: "성명", dob: "생년월일", phone: "전화번호", email: "이메일", saveProfile: "프로필 저장", saved: "저장되었습니다!",
+        loginTitle: "로그인", userPh: "아이디", passPh: "비밀번호", showHide: "표시",
+        noAcc: "계정이 없으신가요?", regNow: "회원가입", regTitle: "회원가입", backLogin: "← 로그인으로 돌아가기",
+        totalAsset: "총자산 (예·적금 포함)", wallets: "내 지갑", addWallet: "+ 지갑 추가",
+        edit: "수정", del: "삭제", savings: "예·적금 계좌", matured: "만기 경과 D+",
+        visaGuard: "비자 잔고 보호 가드", minBal: "유지 필요 최소 잔고 (KRW)", safe: "안전", warn: "경고: 기준 잔고 임박!", avail: "가용 잔액",
+        limit50k: "연간 $50,000 해외송금 한도", record: "+ 기록", taxNote: "알림: 5월 종합소득세 신고·환급 안내. 참고용입니다.",
+        txTitle: "송금하기 (Transaction)", txDomestic: "국내 송금", txIntl: "해외 송금",
+        sendAmt: "보낼 금액", bankName: "은행명", bankPh: "예: 토스뱅크, 국민은행, Vietcombank...",
+        accNum: "계좌번호", accPh: "받는 분 계좌번호 입력", sendNow: "송금하기",
+        txSuccess: "송금이 완료되었습니다!",
+        fxCmp: "해외송금 실시간 비교", best: "최적", fee: "수수료",
+        splitTitle: "다통화 그룹 더치페이", directions: "길찾기",
+        jarsTitle: "6개 통장 예산 관리", monthInc: "월 수입 (KRW)", spent: "지출",
+        addExp: "지출 추가", amount: "금액", travelExp: "귀국 / 여행 지출", save: "저장", scanDemo: "영수증 스캔 (데모)",
+        cashflow: "현금흐름 분석", subs: "정기구독 관리", addSub: "+ 구독 추가",
+        travelMode: "귀국 / 여행 모드", travelDesc: "여행 지출을 한국 생활비 통계와 분리", travelSpent: "여행 지출 합계",
+        goalsTitle: "재무 목표", needMonth: "월 필요 적립액", addGoal: "+ 목표 추가",
+        aiTabChat: "AI 질문 채팅", aiTabRate: "환율 레이더",
+        aiWelcome: "안녕하세요! 다통화 자산 관리에 대해 무엇이든 물어보세요.",
+        aiPlaceholder: "메시지를 입력하세요...", send: "전송",
+        aiUnsupported: "현재 앱에서 이 기능을 지원하지 않습니다.",
+        healthScore: "금융 건강 점수", rateAlert: "목표 환율 알림", threshold: "목표 환율", setAlert: "알림 설정",
+        reached: "목표 도달", notReached: "미도달",
+        aiDisclaimer: "과거 데이터 기반 참고용 분석이며 미래 환율을 보장하지 않습니다."
+      },
+      ru: {
+        nav: ["Главная", "Перевод", "Расходы", "Цели", "AI"],
+        profile: "Профиль", language: "Язык приложения", themeMode: "Тёмная тема", logout: "Выйти", backApp: "← Назад",
+        fullName: "ФИО", dob: "Дата рождения", phone: "Номер телефона", email: "Email", saveProfile: "Сохранить", saved: "Сохранено!",
+        loginTitle: "Вход", userPh: "Логин", passPh: "Пароль", showHide: "Показ.",
+        noAcc: "Нет аккаунта?", regNow: "Регистрация", regTitle: "Регистрация", backLogin: "← Назад ко входу",
+        totalAsset: "Общие активы (вкл. вклады)", wallets: "Кошельки", addWallet: "+ Добавить кошелёк",
+        edit: "Изм.", del: "Удалить", savings: "Сберегательные счета", matured: "Срок истёк D+",
+        visaGuard: "Защита баланса визы", minBal: "Мин. остаток для визы (KRW)", safe: "Безопасно", warn: "Внимание: близко к порогу!", avail: "Доступно",
+        limit50k: "Лимит переводов $50,000/год", record: "+ Записать", taxNote: "Напоминание: налоговый расчёт в мае. Справочно.",
+        txTitle: "Перевод (Transaction)", txDomestic: "Внутренний перевод", txIntl: "Международный перевод",
+        sendAmt: "Сумма перевода", bankName: "Название банка", bankPh: "Напр.: Toss Bank, KB, Сбербанк...",
+        accNum: "Номер счёта", accPh: "Введите номер счёта получателя", sendNow: "Отправить",
+        txSuccess: "Перевод успешно выполнен!",
+        fxCmp: "Сравнение международных переводов", best: "Лучший", fee: "Комиссия",
+        splitTitle: "Разделение счёта в разных валютах", directions: "Маршрут",
+        jarsTitle: "Бюджет 6 кувшинов", monthInc: "Месячный доход (KRW)", spent: "Потрачено",
+        addExp: "Добавить расход", amount: "Сумма", travelExp: "Расходы в поездке / домой", save: "Сохранить", scanDemo: "Скан чека (Демо)",
+        cashflow: "Анализ денежного потока", subs: "Подписки", addSub: "+ Добавить",
+        travelMode: "Режим поездки / домой", travelDesc: "Отделить расходы поездки от повседневных", travelSpent: "Расходы в поездке",
+        goalsTitle: "Финансовые цели", needMonth: "Ежемесячная цель", addGoal: "+ Добавить цель",
+        aiTabChat: "Чат с AI", aiTabRate: "Радар курса",
+        aiWelcome: "Здравствуйте! Задайте вопрос о ваших финансах.",
+        aiPlaceholder: "Введите сообщение...", send: "Отправить",
+        aiUnsupported: "Приложение пока не поддерживает эту функцию.",
+        healthScore: "Индекс финансового здоровья", rateAlert: "Уведомление о курсе валют", threshold: "Целевой курс", setAlert: "Установить",
+        reached: "ЦЕЛЬ ДОСТИГНУТА", notReached: "не достигнуто",
+        aiDisclaimer: "Анализ носит справочный характер и не гарантирует точный прогноз курса."
+      },
+      be: {
+        nav: ["Галоўная", "Перавод", "Выдаткі", "Мэты", "AI"],
+        profile: "Профіль", language: "Мова праграмы", themeMode: "Цёмны рэжым", logout: "Выйсці", backApp: "← Назад",
+        fullName: "Поўнае імя", dob: "Дата нараджэння", phone: "Нумар тэлефона", email: "Электронная пошта", saveProfile: "Захаваць", saved: "Захавана!",
+        loginTitle: "Уваход", userPh: "Лагін", passPh: "Пароль", showHide: "Паказ.",
+        noAcc: "Няма акаўнта?", regNow: "Рэгістрацыя", regTitle: "Рэгістрацыя", backLogin: "← Назад да ўваходу",
+        totalAsset: "Агульныя актывы (з укладамі)", wallets: "Кашалькі", addWallet: "+ Дадаць кашалёк",
+        edit: "Змяніць", del: "Выдаліць", savings: "Ашчадныя рахункі", matured: "Тэрмін скончыўся D+",
+        visaGuard: "Абарона балансу візы", minBal: "Мінімальны баланс (KRW)", safe: "Бяспечна", warn: "Увага: блізка да парога!", avail: "Даступна",
+        limit50k: "Ліміт пераводаў $50,000/год", record: "+ Запісаць", taxNote: "Напамін: падатковы разлік у маі. Толькі для даведкі.",
+        txTitle: "Перавод (Transaction)", txDomestic: "Унутраны перавод", txIntl: "Міжнародны перавод",
+        sendAmt: "Сума пераводу", bankName: "Назва банка", bankPh: "Напр.: Toss Bank, Беларусбанк...",
+        accNum: "Нумар рахунку", accPh: "Увядзіце нумар рахунку", sendNow: "Адправіць",
+        txSuccess: "Перавод паспяхова выкананы!",
+        fxCmp: "Параўнанне міжнародных пераводаў", best: "Лепшы", fee: "Камісія",
+        splitTitle: "Падзел рахунку ў розных валютах", directions: "Маршрут",
+        jarsTitle: "Бюджэт 6 збаноў", monthInc: "Штомесячны даход (KRW)", spent: "Выдаткавана",
+        addExp: "Дадаць выдатак", amount: "Сума", travelExp: "Выдаткі на паездку / дадому", save: "Захаваць", scanDemo: "Скан чэка (Дэма)",
+        cashflow: "Аналіз грашовых патокаў", subs: "Падпіскі", addSub: "+ Дадаць",
+        travelMode: "Рэжым паездкі / дадому", travelDesc: "Аддзяляць выдаткі паездкі ад штодзённых", travelSpent: "Выдаткі ў паездцы",
+        goalsTitle: "Фінансавыя мэты", needMonth: "Штомесячная мэта", addGoal: "+ Дадаць мэту",
+        aiTabChat: "Чат з AI", aiTabRate: "Радар курсу",
+        aiWelcome: "Вітаю! Задайце пытанне пра вашы фінансы.",
+        aiPlaceholder: "Увядзіце паведамленне...", send: "Адправіць",
+        aiUnsupported: "Прыкладанне пакуль не падтрымлівае гэтую функцыю.",
+        healthScore: "Індэкс фінансавага здароўя", rateAlert: "Абвестка аб курсе валют", threshold: "Мэтавы курс", setAlert: "Усталяваць",
+        reached: "МЭТА ДАСЯГНУТА", notReached: "не дасягнута",
+        aiDisclaimer: "Аналіз носіць даведачны характар і не гарантуе дакладнага прагнозу курсу."
+      },
+      uz: {
+        nav: ["Asosiy", "Oʻtkazma", "Xarajat", "Maqsad", "AI"],
+        profile: "Profil", language: "Ilova tili", themeMode: "Tungi rejim", logout: "Chiqish", backApp: "← Orqaga",
+        fullName: "Toʻliq ism", dob: "Tugʻilgan sana", phone: "Telefon raqami", email: "Email", saveProfile: "Saqlash", saved: "Saqlandi!",
+        loginTitle: "Kirish", userPh: "Login", passPh: "Parol", showHide: "Koʻrs.",
+        noAcc: "Hisobingiz yoʻqmi?", regNow: "Roʻyxatdan oʻtish", regTitle: "Roʻyxatdan oʻtish", backLogin: "← Kirishga qaytish",
+        totalAsset: "Jami aktivlar (omonatlar bilan)", wallets: "Hamyonlar", addWallet: "+ Hamyon qoʻshish",
+        edit: "Tahrir", del: "Oʻchirish", savings: "Omonat hisoblari", matured: "Muddati tugagan D+",
+        visaGuard: "Viza balansi himoyasi", minBal: "Minimal balans (KRW)", safe: "Xavfsiz", warn: "Ogohlantirish: chegaraga yaqin!", avail: "Mavjud",
+        limit50k: "Yillik $50,000 oʻtkazma limiti", record: "+ Kiritish", taxNote: "Eslatma: May oyida soliq hisob-kitobi. Maʼlumot uchun.",
+        txTitle: "Oʻtkazma (Transaction)", txDomestic: "Mahalliy oʻtkazma", txIntl: "Xalqaro oʻtkazma",
+        sendAmt: "Oʻtkazma summasi", bankName: "Bank nomi", bankPh: "Masalan: Toss Bank, Kapitalbank...",
+        accNum: "Hisob raqami", accPh: "Qabul qiluvchi hisob raqami", sendNow: "Pul yuborish",
+        txSuccess: "Oʻtkazma muvaffaqiyatli amalga oshirildi!",
+        fxCmp: "Xalqaro oʻtkazmalarni solishtirish", best: "Eng yaxshi", fee: "Komissiya",
+        splitTitle: "Koʻp valyutali hisobni boʻlish", directions: "Yoʻnalish",
+        jarsTitle: "6 koʻza byudjeti", monthInc: "Oylik daromad (KRW)", spent: "Sarflandi",
+        addExp: "Xarajat qoʻshish", amount: "Miqdor", travelExp: "Sayohat / uyga qaytish xarajati", save: "Saqlash", scanDemo: "Chekni skanerlash (Demo)",
+        cashflow: "Pul oqimi tahlili", subs: "Obunalar", addSub: "+ Qoʻshish",
+        travelMode: "Uyga qaytish / Sayohat rejimi", travelDesc: "Sayohat xarajatlarini kundalik xarajatlardan ajratish", travelSpent: "Sayohat xarajati",
+        goalsTitle: "Moliyaviy maqsadlar", needMonth: "Oylik maqsad", addGoal: "+ Maqsad qoʻshish",
+        aiTabChat: "AI Suhbat", aiTabRate: "Valyuta radari",
+        aiWelcome: "Salom! Moliyaviy savollaringizni yozing.",
+        aiPlaceholder: "Xabar yozing...", send: "Yuborish",
+        aiUnsupported: "Ilova hozircha bu funksiyani qoʻllab-quvvatlamaydi.",
+        healthScore: "Moliyaviy salomatlik bali", rateAlert: "Valyuta kursi ogohlantirishi", threshold: "Maqsadli kurs", setAlert: "Oʻrnatish",
+        reached: "MAQSADGA ERISHILDI", notReached: "erishilmadi",
+        aiDisclaimer: "Tahlil faqat maʼlumot uchun va kelajakdagi kursni kafolatlamaydi."
+      },
+      vi: {
+        nav: ["Trang chủ", "Gửi tiền", "Chi tiêu", "Mục tiêu", "Trợ lý AI"],
+        profile: "Hồ sơ", language: "Ngôn ngữ hiển thị", themeMode: "Chế độ tối (Dark Mode)", logout: "Log out", backApp: "← Quay lại",
+        fullName: "Họ và tên", dob: "Ngày tháng năm sinh", phone: "Số điện thoại", email: "Email", saveProfile: "Lưu thay đổi", saved: "Đã lưu!",
+        loginTitle: "Đăng nhập", userPh: "Tên đăng nhập", passPh: "Mật khẩu", showHide: "Hiện",
+        noAcc: "Chưa có tài khoản?", regNow: "Đăng ký ngay", regTitle: "Đăng ký", backLogin: "← Quay lại đăng nhập",
+        totalAsset: "Tổng tài sản (gồm sổ tiết kiệm)", wallets: "Ví tiền", addWallet: "+ Thêm ví",
+        edit: "Sửa", del: "Xóa", savings: "Sổ tiết kiệm", matured: "Đã đáo hạn D+",
+        visaGuard: "Lá chắn số dư Visa", minBal: "Số dư tối thiểu cần giữ (KRW)", safe: "An toàn", warn: "Cảnh báo: số dư sát ngưỡng!", avail: "Khả dụng",
+        limit50k: "Radar hạn mức $50,000/năm", record: "+ Ghi nhận", taxNote: "Nhắc: quyết toán/hoàn thuế vào tháng 5. Chỉ mang tính tham khảo.",
+        txTitle: "Transaction", txDomestic: "Gửi tiền nội địa", txIntl: "Gửi tiền quốc tế",
+        sendAmt: "Số tiền gửi", bankName: "Tên ngân hàng", bankPh: "VD: Toss Bank, KB, Vietcombank...",
+        accNum: "Số tài khoản", accPh: "Nhập số tài khoản người nhận", sendNow: "Xác nhận gửi tiền",
+        txSuccess: "Giao dịch chuyển tiền thành công!",
+        fxCmp: "So sánh chuyển tiền quốc tế", best: "Tốt nhất", fee: "Phí",
+        splitTitle: "Chia tiền nhóm đa tiền tệ", directions: "Chỉ đường",
+        jarsTitle: "6 chiếc lọ", monthInc: "Thu nhập tháng (KRW)", spent: "Đã chi",
+        addExp: "Thêm khoản chi", amount: "Số tiền", travelExp: "Chi tiêu du lịch/về nước", save: "Lưu", scanDemo: "Quét hóa đơn (demo)",
+        cashflow: "Phân tích dòng tiền", subs: "Gói đăng ký định kỳ", addSub: "+ Thêm gói",
+        travelMode: "Chế độ Về nước / Du lịch", travelDesc: "Tách chi tiêu chuyến đi khỏi sinh hoạt hằng ngày", travelSpent: "Chi tiêu du lịch",
+        goalsTitle: "Mục tiêu tài chính", needMonth: "Cần để dành mỗi tháng", addGoal: "+ Thêm mục tiêu",
+        aiTabChat: "Hỏi đáp với AI", aiTabRate: "Canh tỷ giá",
+        aiWelcome: "Xin chào! Hãy đặt câu hỏi về tài chính của bạn.",
+        aiPlaceholder: "Nhập tin nhắn...", send: "Gửi",
+        aiUnsupported: "App hiện chưa hỗ trợ tính năng này.",
+        healthScore: "Điểm sức khỏe tài chính", rateAlert: "Canh tỷ giá mục tiêu", threshold: "Ngưỡng", setAlert: "Đặt cảnh báo",
+        reached: "ĐÃ ĐẠT ngưỡng", notReached: "chưa đạt",
+        aiDisclaimer: "Phân tích chỉ mang tính tham khảo dựa trên dữ liệu lịch sử, không cam kết dự đoán chính xác tỷ giá tương lai."
+      },
+      zh: {
+        nav: ["首页", "转账", "支出", "目标", "AI助手"],
+        profile: "个人资料", language: "显示语言", themeMode: "深色模式", logout: "退出登录", backApp: "← 返回",
+        fullName: "姓名", dob: "出生日期", phone: "电话号码", email: "电子邮箱", saveProfile: "保存修改", saved: "已保存！",
+        loginTitle: "登录", userPh: "用户名", passPh: "密码", showHide: "显示",
+        noAcc: "还没有账号？", regNow: "立即注册", regTitle: "注册账号", backLogin: "← 返回登录",
+        totalAsset: "总资产（含定期存款）", wallets: "我的钱包", addWallet: "+ 添加钱包",
+        edit: "编辑", del: "删除", savings: "储蓄账户", matured: "已到期 D+",
+        visaGuard: "签证余额保护", minBal: "最低保留余额 (KRW)", safe: "安全", warn: "警告：接近最低余额！", avail: "可用余额",
+        limit50k: "年度 $50,000 汇款额度", record: "+ 记录", taxNote: "提示：5月税务结算/退税提醒，仅供参考。",
+        txTitle: "转账汇款 (Transaction)", txDomestic: "韩国国内转账", txIntl: "国际跨境汇款",
+        sendAmt: "汇款金额", bankName: "银行名称", bankPh: "例如：Toss Bank, 国民银行, 中国银行...",
+        accNum: "收款账号", accPh: "请输入收款人银行账号", sendNow: "立即转账",
+        txSuccess: "转账交易已成功完成！",
+        fxCmp: "国际汇款汇率对比", best: "最优", fee: "手续费",
+        splitTitle: "多币种AA制分账", directions: "导航",
+        jarsTitle: "6个罐子预算", monthInc: "月收入 (KRW)", spent: "已支出",
+        addExp: "添加支出", amount: "金额", travelExp: "回国/旅行支出", save: "保存", scanDemo: "扫描小票（演示）",
+        cashflow: "现金流分析", subs: "定期订阅管理", addSub: "+ 添加订阅",
+        travelMode: "回国 / 旅行模式", travelDesc: "将旅行支出与日常韩国生活费分开统计", travelSpent: "旅行总支出",
+        goalsTitle: "财务目标", needMonth: "每月需存", addGoal: "+ 添加目标",
+        aiTabChat: "AI 问答对话", aiTabRate: "汇率雷达",
+        aiWelcome: "您好！请随时向我咨询您的多币种财务问题。",
+        aiPlaceholder: "输入消息...", send: "发送",
+        aiUnsupported: "当前应用暂不支持此功能。",
+        healthScore: "财务健康评分", rateAlert: "目标汇率提醒", threshold: "目标汇率", setAlert: "设置提醒",
+        reached: "已达到目标", notReached: "未达到",
+        aiDisclaimer: "分析结果仅基于历史数据供参考，不保证未来汇率走势。"
+      }
+    };
+
+    const JN = ["Necessities", "Education", "Long-term Savings", "Play", "Investment", "Give"], JP = [40, 15, 15, 10, 10, 10];
+    let S, U, tab = 0, per = 30, lang = ld("mf_lang") || "en", darkMode = !!ld("mf_dark");
+    let showProfilePage = false, aiSubTab = 0, txSubTab = 0;
+    let chatLogs = [];
+
+    if (darkMode) document.body.classList.add("dark-mode");
+
+    const t = k => (I18N[lang] || I18N.en)[k] || I18N.en[k] || k;
+
+    async function api(a, p) {
+      if (API) {
+        const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: a, ...p }) });
+        return r.json();
+      }
+      const us = ld("mf_users") || [{
+        id: 1,
+        username: "monify",
+        fullName: "Monify Demo User",
+        dob: "2000-01-01",
+        phone: "+82 10-8282-8282",
+        password: "828282",
+        email: "demo@monify.app"
+      }];
+      if (a == "login") {
+        const u = us.find(x => x.username == p.username && x.password == p.password);
+        return u ? { ok: 1, user: u, data: ld("mf_d" + u.id) } : { ok: 0, msg: "Invalid username or password" };
+      }
+      if (a == "register") {
+        if (us.some(x => x.username == p.username)) return { ok: 0, msg: "Username already exists" };
+        const u = { ...p, id: Math.max(...us.map(x => x.id)) + 1 };
+        us.push(u); sv("mf_users", us);
+        return { ok: 1, user: u };
+      }
+      if (a == "updateProfile") {
+        const idx = us.findIndex(x => x.id == p.userId);
+        if (idx > -1) { Object.assign(us[idx], p.profile); sv("mf_users", us); }
+        return { ok: 1 };
+      }
+      if (a == "save") {
+        sv("mf_d" + p.userId, p.data);
+        return { ok: 1 };
+      }
+    }
+
+    const save = () => api("save", { userId: U.id, data: S });
+
+    function blank() {
+      return { base: "KRW", wallets: [], savings: [], tx: [], jars: JN.map((n, i) => ({ n, p: JP[i] })), goals: [], subs: [], visa: 1e7, sent: 0, inc: 3e6, travel: false, alerts: [] };
+    }
+
+    function seed() {
+      const s = blank(), w = (id, name, type, country, cur, bal) => ({ id, name, type, country, cur, bal });
+      s.wallets = [
+        w(1, "Toss Bank", "Bank", "South Korea", "KRW", 1e6),
+        w(2, "Vietnam Bank", "Bank", "Vietnam", "VND", 3e6),
+        w(3, "USD Cash", "Cash", "International", "USD", 1000),
+        w(4, "Vietnam Cash", "Cash", "Vietnam", "VND", 7e6),
+        w(5, "Korea Cash", "Cash", "South Korea", "KRW", 3e5)
+      ];
+      s.savings = [
+        { id: 1, bank: "Korea Savings", country: "South Korea", cur: "KRW", principal: 1e7, start: "2025-06-03", mat: "2026-06-03", rate: 3 },
+        { id: 2, bank: "Vietnam Savings", country: "Vietnam", cur: "VND", principal: 2e8, start: "2026-06-03", mat: "2027-06-03", rate: 5 }
+      ];
+      s.subs = [
+        { n: "Coupang Wow", amt: 7890, cur: "KRW", day: 5 },
+        { n: "Netflix", amt: 13.99, cur: "USD", day: 12 },
+        { n: "ChatGPT", amt: 20, cur: "USD", day: 20 }
+      ];
+      s.sent = 12000;
+      s.goals = [{ n: "Next Semester Tuition", t: 8e6, cur: "KRW", dl: "2027-02-28", saved: 2e6 }];
+      for (let m = 0; m < 12; m++) {
+        [[10, "Income", "", 3e6], [3, "Expense", 0, 7e5 + m % 3 * 8e4], [12, "Expense", 3, 25e4 + m % 4 * 9e4], [24, "Expense", 1, 3e5]].forEach(([d, tp, j, a], i) => {
+          const x = new Date(); x.setDate(1); x.setMonth(x.getMonth() - m); x.setDate(d);
+          if (x > new Date()) return;
+          s.tx.push({ id: "s" + m + i, date: x.toISOString().slice(0, 10), type: tp, cur: "KRW", amt: a, jar: j, wallet: 1, travel: false, note: "" });
+        });
+      }
+      return s;
+    }
+
+    const tot = (c = S.base) => S.wallets.reduce((a, w) => a + cv(w.bal, w.cur, c), 0) + S.savings.reduce((a, s) => a + cv(s.principal, s.cur, c), 0);
+    const days = d => Math.ceil((new Date(d) - new Date()) / 864e5);
+
+    /* ---------- 1. Launch Screen (Bắt buộc tải đúng 2s từ folder đầu tiên của GitHub) ---------- */
+    function showLaunchThenLogin() {
+      $("#app").innerHTML = `<div class="launch-wrap"><img src="./launchscreen.jpg" alt="Monify Launch" onerror="this.src='./logo.png';this.style.width='140px';this.style.height='auto'"></div>`;
+      setTimeout(login, 2000);
+    }
+    showLaunchThenLogin();
+
+    /* ---------- 2. Auth Screens (Đồng bộ thiết kế với Home, logo nhỏ 50%, ô nhập ngắn 30% căn giữa) ---------- */
+    const eye = i => { const x = $("#" + i); x.type = x.type == "password" ? "text" : "password"; };
+
+    function login() {
+      showProfilePage = false;
+      $("#app").innerHTML = `
+      <div class="auth-screen">
+        <div class="auth-card">
+          <div class="auth-logo-wrap">
+            <img src="./logo.png" alt="Monify Logo" onerror="this.outerHTML='<h1>Monify</h1>'">
+            <div style="font-weight:700;font-size:18px">Monify</div>
+            <p class="sm">My Finance Manager</p>
+          </div>
+          <div class="auth-form-center">
+            <input id="u" placeholder="${t("userPh")}" autocomplete="username">
+            <div class="pw">
+              <input id="p" type="password" placeholder="${t("passPh")}" onkeydown="if(event.key==='Enter')doLogin()">
+              <a onclick="eye('p')">${t("showHide")}</a>
+            </div>
+            <p id="m" class="sm" style="color:var(--d);margin-top:4px;text-align:center"></p>
+            <button class="btn" style="width:100%;margin-top:12px" onclick="doLogin()">${t("loginTitle")}</button>
+            <p class="sm" style="margin-top:14px;text-align:center">${t("noAcc")}<br><a onclick="reg()">${t("regNow")}</a></p>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    async function doLogin() {
+      const r = await api("login", { username: $("#u").value.trim(), password: $("#p").value });
+      if (!r.ok) return $("#m").textContent = r.msg || "Login failed";
+      U = r.user;
+      if (!U.phone) U.phone = "+82 10-0000-0000";
+      S = { ...blank(), ...(r.data || (U.id == 1 ? seed() : {})) };
+      if (!r.data) save();
+      chatLogs = [{ role: "ai", text: t("aiWelcome") }];
+      tab = 0; aiSubTab = 0; txSubTab = 0; showProfilePage = false;
+      draw();
+    }
+
+    function reg() {
+      $("#app").innerHTML = `
+      <div class="auth-screen">
+        <div class="auth-card">
+          <div class="auth-logo-wrap" style="margin-bottom:10px">
+            <img src="./logo.png" alt="Monify Logo" style="max-width:65px" onerror="this.outerHTML='<h2>Monify</h2>'">
+            <h2>${t("regTitle")}</h2>
+          </div>
+          <div class="auth-form-center">
+            <input id="ru" placeholder="${t("userPh")}">
+            <input id="rn" placeholder="${t("fullName")}">
+            <input id="rd" type="date">
+            <input id="rph" type="tel" placeholder="${t("phone")}">
+            <div class="pw">
+              <input id="rp" type="password" placeholder="${t("passPh")}">
+              <a onclick="eye('rp')">${t("showHide")}</a>
+            </div>
+            <input id="re" type="email" placeholder="${t("email")}">
+            <p id="m" class="sm" style="color:var(--d);text-align:center"></p>
+            <button class="btn" style="width:100%;margin-top:10px" onclick="doReg()">${t("regTitle")}</button>
+            <p class="sm" style="margin-top:12px;text-align:center"><a onclick="login()">${t("backLogin")}</a></p>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    async function doReg() {
+      const p = {
+        username: $("#ru").value.trim(),
+        fullName: $("#rn").value.trim(),
+        dob: $("#rd").value,
+        phone: $("#rph").value.trim(),
+        password: $("#rp").value,
+        email: $("#re").value.trim()
+      };
+      if (Object.values(p).some(v => !v)) return $("#m").textContent = "Please fill in all fields";
+      const r = await api("register", p);
+      if (!r.ok) return $("#m").textContent = r.msg;
+      U = r.user; S = blank(); save();
+      chatLogs = [{ role: "ai", text: t("aiWelcome") }];
+      tab = 0; showProfilePage = false; draw();
+    }
+
+    /* ---------- 3. Top Header & Profile Page ---------- */
+    function openProfile() {
+      showProfilePage = true;
+      draw();
+    }
+
+    function closeProfile() {
+      showProfilePage = false;
+      draw();
+    }
+
+    function toggleDarkMode(isDark) {
+      darkMode = isDark;
+      sv("mf_dark", darkMode);
+      if (darkMode) document.body.classList.add("dark-mode");
+      else document.body.classList.remove("dark-mode");
+      draw();
+    }
+
+    function setLang(code) {
+      lang = code;
+      sv("mf_lang", code);
+      if (chatLogs.length === 1 && chatLogs[0].role === "ai") {
+        chatLogs[0].text = t("aiWelcome");
+      }
+      draw();
+    }
+
+    async function saveProfile() {
+      const fullName = $("#pf_name").value.trim();
+      const dob = $("#pf_dob").value;
+      const phone = $("#pf_phone").value.trim();
+      const email = $("#pf_email").value.trim();
+      if (!fullName || !email) return;
+      U.fullName = fullName;
+      U.dob = dob;
+      U.phone = phone;
+      U.email = email;
+      await api("updateProfile", { userId: U.id, profile: { fullName, dob, phone, email } });
+      alert(t("saved"));
+      draw();
+    }
+
+    function logout() {
+      U = null; S = null; showProfilePage = false;
+      showLaunchThenLogin();
+    }
+
+    function renderHeader() {
+      const initial = (U.fullName || U.username || "M").charAt(0).toUpperCase();
+      return `
+      <header class="topbar">
+        <div class="brand-mini" onclick="showProfilePage=false;tab=0;draw()">
+          <img src="./logo.png" alt="Monify" onerror="this.style.display='none'">
+          <span>Monify</span>
+        </div>
+        <div class="header-actions">
+          <button class="profile-pill" onclick="openProfile()" title="Profile">
+            <span class="avatar-dot">${esc(initial)}</span>
+            <span>${esc(U.fullName || U.username)}</span>
+          </button>
+        </div>
+      </header>`;
+    }
+
+    function renderProfileView() {
+      return `
+      <div class="row" style="margin-bottom:8px">
+        <h2 style="margin:0">👤 ${t("profile")}</h2>
+        <a onclick="closeProfile()">${t("backApp")}</a>
+      </div>
+
+      <div class="card">
+        <div class="sm">${t("fullName")}</div>
+        <input id="pf_name" value="${esc(U.fullName || "")}">
+
+        <div class="sm" style="margin-top:6px">${t("dob")}</div>
+        <input id="pf_dob" type="date" value="${esc(U.dob || "")}">
+
+        <div class="sm" style="margin-top:6px">${t("phone")}</div>
+        <input id="pf_phone" type="tel" value="${esc(U.phone || "")}">
+
+        <div class="sm" style="margin-top:6px">${t("email")}</div>
+        <input id="pf_email" type="email" value="${esc(U.email || "")}">
+
+        <button class="btn" style="width:100%;margin-top:10px" onclick="saveProfile()">${t("saveProfile")}</button>
+      </div>
+
+      <div class="card row">
+        <div>
+          <b>🌓 ${t("themeMode")}</b>
+          <div class="sm">Light / Dark Theme</div>
+        </div>
+        <label class="switch" aria-label="Dark Mode">
+          <input type="checkbox" ${darkMode ? "checked" : ""} onchange="toggleDarkMode(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:6px">🌐 ${t("language")}</div>
+        <select onchange="setLang(this.value)">
+          ${LANGS.map(l => `<option value="${l.code}" ${l.code == lang ? "selected" : ""}>${l.label}</option>`).join("")}
+        </select>
+      </div>
+
+      <button class="btn danger" style="margin-top:4px" onclick="logout()">${t("logout")}</button>`;
+    }
+
+    /* ---------- Shell ---------- */
+    function draw() {
+      $("#app").innerHTML = `
+      ${renderHeader()}
+      <main>${showProfilePage ? renderProfileView() : [home, xfer, spend, goals, ai][tab]()}</main>
+      <nav>${t("nav").map((n, i) => `<button class="${!showProfilePage && i == tab ? "on" : ""}" onclick="showProfilePage=false;tab=${i};draw()">${n}</button>`).join("")}</nav>`;
+      if (!showProfilePage && tab == 1) { cmp(); spl(); }
+      if (!showProfilePage && tab == 2) chart();
+      if (!showProfilePage && tab == 4 && aiSubTab == 0) {
+        const box = $("#chatBox");
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    /* ---------- Tab 1: Home ---------- */
+    function home() {
+      const K = tot("KRW"), ok = K >= S.visa * 1.2, n = S.wallets.length;
+      return `
+      <div class="card g1">
+        <div class="sm">${t("totalAsset")}</div>
+        <div class="big num">${f(tot(), S.base)}</div>
+        <select style="width:auto" onchange="S.base=this.value;save();draw()">
+          ${["KRW", "USD", "VND", "USDT"].map(c => `<option ${c == S.base ? "selected" : ""}>${c}</option>`).join("")}
+        </select>
+      </div>
+      <h2>${t("wallets")} · ${n}/6</h2>
+      ${S.wallets.map(w => `
+      <div class="card wallet-card">
+        <div class="wallet-left">
+          <div class="wallet-name" title="${esc(w.name)}">${esc(w.name)}</div>
+          <div class="wallet-meta">${esc(w.type)} · ${esc(w.country)}</div>
+        </div>
+        <div class="wallet-right num">
+          <div class="wallet-bal">${f(w.bal, w.cur)}</div>
+          <div class="sm"><a onclick="wal(${w.id})">${t("edit")}</a> · <a onclick="delw(${w.id})">${t("del")}</a></div>
+        </div>
+      </div>`).join("")}
+      <button class="btn" ${n >= 6 ? "disabled" : ""} onclick="wal()">${t("addWallet")}</button>
+
+      <h2>${t("savings")}</h2>
+      ${S.savings.map(s => {
+        const d = days(s.mat), it = s.principal * s.rate / 100 * Math.max(0, (new Date(s.mat) - new Date(s.start)) / 864e5) / 365;
+        return `<div class="card vel">
+          <div class="row"><b>${esc(s.bank)}</b><span class="num">${d >= 0 ? "D-" + d : t("matured") + (-d)}</span></div>
+          <div class="num big" style="font-size:20px">${f(s.principal, s.cur)}</div>
+          <div class="sm">${s.start} → ${s.mat} · ${s.rate}%/yr · +${f(it, s.cur)}</div>
+          <button class="btn" style="margin-top:8px" onclick="esav(${s.id})">${t("edit")}</button>
+        </div>`;
+      }).join("")}
+
+      <h2>${t("visaGuard")}</h2>
+      <div class="card ${ok ? "" : "deep"}">
+        <div class="sm">${t("minBal")}</div>
+        <input type="number" value="${S.visa}" onchange="S.visa=+this.value;save();draw()">
+        <div class="bar ${ok ? "" : "w"}"><i style="width:${cl(S.visa / K) * 100}%"></i></div>
+        <div style="font-size:13px">${ok ? t("safe") : t("warn")} · ${t("avail")} ${f(Math.max(0, K - S.visa), "KRW")}</div>
+      </div>
+
+      <h2>${t("limit50k")}</h2>
+      <div class="card">
+        <div class="row"><b class="num">$${f(S.sent)} / $50,000</b><a onclick="addSent()">${t("record")}</a></div>
+        <div class="bar ${S.sent > 4e4 ? "w" : ""}"><i style="width:${cl(S.sent / 5e4) * 100}%"></i></div>
+        <div class="sm">${t("taxNote")}</div>
+      </div>`;
+    }
+
+    function wal(id) {
+      const w = S.wallets.find(x => x.id == id) || { id: Date.now(), name: "", type: "Bank", country: "", cur: "KRW", bal: 0 }, nw = !S.wallets.includes(w);
+      if (nw && S.wallets.length >= 6) return;
+      const name = prompt("Wallet name", w.name); if (!name) return;
+      const cur = (prompt("Currency: " + CUR.join("/"), w.cur) || w.cur).toUpperCase(); if (!R[cur]) return alert("Unsupported currency");
+      const type = /cash/i.test(prompt("Type: Bank or Cash", w.type) || "") ? "Cash" : "Bank";
+      const country = prompt("Country", w.country) || "";
+      const b = parseFloat(prompt("Balance (" + cur + ")", w.bal));
+      Object.assign(w, { name, cur, type, country, bal: isNaN(b) ? 0 : b });
+      if (nw) S.wallets.push(w);
+      save(); draw();
+    }
+    function delw(id) { if (confirm("Delete this wallet?")) { S.wallets = S.wallets.filter(w => w.id != id); save(); draw(); } }
+    function esav(id) {
+      const s = S.savings.find(x => x.id == id);
+      s.principal = parseFloat(prompt("Principal", s.principal)) || s.principal;
+      s.start = prompt("Start Date (YYYY-MM-DD)", s.start) || s.start;
+      s.mat = prompt("Maturity Date (YYYY-MM-DD)", s.mat) || s.mat;
+      s.rate = parseFloat(prompt("Interest Rate %/yr", s.rate)) || s.rate;
+      save(); draw();
+    }
+    function addSent() { const a = parseFloat(prompt("Amount transferred (USD)")); if (a > 0) { S.sent += a; save(); draw(); } }
+
+    /* ---------- Tab 2: Send (Transaction đặt đầu tiên + Chức năng còn lại ở dưới) ---------- */
+    function submitBankTx() {
+      const amt = parseFloat($("#txAmt").value);
+      const cur = $("#txCur").value;
+      const bank = $("#txBank").value.trim();
+      const acc = $("#txAcc").value.trim();
+      if (!amt || amt <= 0 || !bank || !acc) {
+        alert("Please fill in Amount, Bank Name and Account Number.");
+        return;
+      }
+      const w = S.wallets.find(x => x.cur == cur) || S.wallets[0];
+      if (w) {
+        w.bal = Math.max(0, w.bal - cv(amt, cur, w.cur));
+      }
+      if (txSubTab === 1) {
+        S.sent += cv(amt, cur, "USD");
+      }
+      S.tx.push({
+        id: "tx" + Date.now(),
+        date: today(),
+        type: "Expense",
+        cur,
+        amt,
+        jar: 0,
+        wallet: w ? w.id : 0,
+        travel: S.travel,
+        note: `${txSubTab === 0 ? "Domestic" : "Intl"}: ${bank} (${acc})`
+      });
+      save();
+      alert(`${t("txSuccess")}\n${f(amt, cur)} → ${bank} (${acc})`);
+      draw();
+    }
+
+    function cmp() {
+      const a = +$("#ca").value || 0, fr = $("#cf").value, to = $("#ct").value;
+      const P = [["SentBe", 3000, .005, "1~2 days"], ["Hanpass", 0, .009, "1~2 days"], ["WireBarley", 2500, .004, "Mins~1 day"], ["Stablecoin USDT/USDC", 1500, .002, "Minutes"]];
+      const r = P.map(p => { const fee = cv(p[1], "KRW", fr); return { n: p[0], fee, get: Math.max(0, cv(a - fee, fr, to) * (1 - p[2])), tm: p[3] }; }).sort((x, y) => y.get - x.get);
+      $("#co").innerHTML = r.map((x, i) => `<div class="card ${i ? "" : "best"}" style="margin:6px 0"><div class="row"><b>${x.n}${i ? "" : " · " + t("best")}</b><b class="num">${f(x.get, to)}</b></div><div class="sm">${t("fee")} ${f(x.fee, fr)} · ${x.tm}</div></div>`).join("");
+    }
+    function qr() {
+      let h = 0; for (const c of U.username) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      let s = ""; for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) { h = (h * 1103515245 + 12345) >>> 0; if ((h >>> 16) & 1 || (x < 3 && y < 3) || (x > 11 && y < 3) || (x < 3 && y > 11)) s += `<rect x=${x} y=${y} width=1 height=1 />`; }
+      return `<svg viewBox="-1 -1 17 17" width="130" style="background:#FAF9F8;border-radius:12px" fill="#150811">${s}</svg>`;
+    }
+    function scanSim() {
+      const a = +$("#qa").value || 0, p = $("#qp").value, r = $("#qr").value;
+      $("#qo").textContent = `${f(a, p)} → ${f(cv(a, p, r) * .998, r)}`;
+    }
+    function spl() {
+      const L = $("#sp").value.split("\n").map(l => l.split(",")).filter(x => x.length == 3 && R[x[2].trim().toUpperCase()]).map(x => ({ n: x[0].trim(), p: cv(+x[1], x[2].trim().toUpperCase(), "KRW") }));
+      if (!L.length) { $("#so").innerHTML = ""; return; }
+      const sh = L.reduce((a, x) => a + x.p, 0) / L.length;
+      const D = L.filter(x => x.p < sh - 1).map(x => ({ n: x.n, a: sh - x.p })), C = L.filter(x => x.p > sh + 1).map(x => ({ n: x.n, a: x.p - sh })), o = [];
+      for (const d of D) for (const c of C) { const m = Math.min(d.a, c.a); if (m > 1) { o.push(`${d.n} → ${c.n}: ${f(m, "KRW")}`); d.a -= m; c.a -= m; } }
+      $("#so").innerHTML = `<p class="sm">Total ${f(sh * L.length, "KRW")} · Each ${f(sh, "KRW")}</p>` + (o.map(x => `<div class="row"><b class="num">${x}</b></div>`).join("") || "Settled");
+    }
+
+    function xfer() {
+      const map = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+      const defaultCur = txSubTab === 0 ? "KRW" : "USD";
+      return `
+      <h2 style="margin-top:2px">💸 ${t("txTitle")}</h2>
+      <div class="card">
+        <div class="seg-tabs">
+          <button class="seg-btn ${txSubTab === 0 ? "active" : ""}" onclick="txSubTab=0;draw()">${t("txDomestic")}</button>
+          <button class="seg-btn ${txSubTab === 1 ? "active" : ""}" onclick="txSubTab=1;draw()">${t("txIntl")}</button>
+        </div>
+
+        <div class="bank-amt-box">
+          <div class="sm">${t("sendAmt")}</div>
+          <div class="bank-amt-row">
+            <input id="txAmt" type="number" placeholder="0" class="num">
+            <select id="txCur">${opt(defaultCur)}</select>
+          </div>
+        </div>
+
+        <div class="sm" style="margin-top:6px">${t("bankName")}</div>
+        <input id="txBank" placeholder="${t("bankPh")}">
+
+        <div class="sm" style="margin-top:6px">${t("accNum")}</div>
+        <input id="txAcc" type="text" inputmode="numeric" placeholder="${t("accPh")}">
+
+        <button class="btn" style="width:100%;margin-top:12px" onclick="submitBankTx()">${t("sendNow")}</button>
+      </div>
+
+      <h2>${t("fxCmp")}</h2>
+      <div class="card">
+        <input id="ca" type="number" value="1000000" oninput="cmp()">
+        <div class="row"><select id="cf" onchange="cmp()">${opt("KRW")}</select><select id="ct" onchange="cmp()">${opt("VND")}</select></div>
+        <div id="co"></div>
+      </div>
+
+      <h2>My QR</h2>
+      <div class="card dark" style="text-align:center">
+        ${qr()}<p class="sm">@${esc(U.username)}</p>
+        <input id="qa" type="number" placeholder="${t("amount")}">
+        <div class="row"><select id="qp">${opt("KRW")}</select><select id="qr">${opt("VND")}</select></div>
+        <button class="btn" onclick="scanSim()">QR Pay (Demo)</button>
+        <p id="qo" class="sm"></p>
+      </div>
+
+      <h2>${t("splitTitle")}</h2>
+      <div class="card">
+        <textarea id="sp" rows="4" oninput="spl()">An,300000,KRW
+Dasha,100,USD
+Tan,2000000,VND</textarea>
+        <div id="so"></div>
+      </div>
+
+      <h2>Global ATM & FX</h2>
+      <div class="card">
+        ${[["Global ATM 24/7 Myeongdong", "Myeongdong"], ["Currency Exchange Hongdae", "Hongdae"], ["Currency Exchange Itaewon", "Itaewon"]].map(x => `<div class="row"><b>${x[1]}</b><a href="${map(x[0])}" target="_blank" rel="noopener">${t("directions")}</a></div>`).join("")}
+      </div>`;
+    }
+
+    /* ---------- Tab 3: Spend ---------- */
+    function spend() {
+      const m = today().slice(0, 7);
+      const sp = j => S.tx.filter(tx => tx.type == "Expense" && !tx.travel && tx.jar === j && tx.date.startsWith(m)).reduce((a, tx) => a + cv(tx.amt, tx.cur, "KRW"), 0);
+      const tp = S.jars.reduce((a, j) => a + j.p, 0), ms = S.subs.reduce((a, s) => a + cv(s.amt, s.cur, "KRW"), 0), tm = new Date(Date.now() + 864e5).getDate();
+      return `
+      <h2>${t("jarsTitle")}</h2>
+      <div class="card"><div class="sm">${t("monthInc")}</div><input type="number" value="${S.inc}" onchange="S.inc=+this.value;save();draw()"></div>
+      ${S.jars.map((j, i) => {
+        const al = S.inc * j.p / 100, u = sp(i);
+        return `<div class="card">
+          <div class="row"><input value="${esc(j.n)}" onchange="S.jars[${i}].n=this.value;save()" style="width:65%"><b class="num">${j.p}%</b></div>
+          <input type="range" min="0" max="100" value="${j.p}" oninput="S.jars[${i}].p=+this.value;this.previousElementSibling.lastElementChild.textContent=this.value+'%'" onchange="save();draw()">
+          <div class="bar ${u > al ? "w" : ""}"><i style="width:${al ? cl(u / al) * 100 : 0}%"></i></div>
+          <div class="sm">${t("spent")} ${f(u, "KRW")} / ${f(al, "KRW")}</div>
+        </div>`;
+      }).join("")}
+      <div class="card ${tp == 100 ? "" : "deep"}">Total: ${tp}% ${tp == 100 ? "✓" : "— must equal 100%"}</div>
+
+      <h2>${t("addExp")}</h2>
+      <div class="card">
+        <input id="xa" type="number" placeholder="${t("amount")}">
+        <div class="row"><select id="xc">${opt("KRW")}</select><select id="xj">${S.jars.map((j, i) => `<option value="${i}">${esc(j.n)}</option>`).join("")}</select></div>
+        <input id="xd" type="date" value="${today()}">
+        <label class="sm" style="display:flex;align-items:center;gap:6px;margin:6px 0"><input id="xt" type="checkbox" ${S.travel ? "checked" : ""} style="width:auto"> ${t("travelExp")}</label>
+        <div class="row"><button class="btn" onclick="addX()">${t("save")}</button><label class="btn s">${t("scanDemo")}<input type="file" accept="image/*" hidden onchange="scan()"></label></div>
+      </div>
+
+      <h2>${t("cashflow")}</h2>
+      <div class="card">
+        <div class="tabs">${[[7, "1W"], [30, "1M"], [90, "3M"], [180, "6M"], [365, "1Y"]].map(x => `<button class="btn ${per == x[0] ? "" : "s"}" onclick="per=${x[0]};draw()">${x[1]}</button>`).join("")}</div>
+        <div id="ch"></div>
+      </div>
+
+      <h2>${t("subs")} · ${f(ms, "KRW")}/mo</h2>
+      <div class="card">
+        ${S.subs.map((s, i) => `<div class="row"><div><b>${esc(s.n)}</b><div class="sm">Day ${s.day}${s.day == tm ? " · Due in 24h!" : ""}</div></div><div class="num">${f(s.amt, s.cur)} <a onclick="S.subs.splice(${i},1);save();draw()">${t("del")}</a></div></div>`).join("")}
+        <button class="btn" onclick="addSub()">${t("addSub")}</button>
+      </div>`;
+    }
+    function addX() {
+      const a = +$("#xa").value; if (!a) return;
+      const c = $("#xc").value;
+      S.tx.push({ id: "t" + Date.now(), date: $("#xd").value || today(), type: "Expense", cur: c, amt: a, jar: +$("#xj").value, wallet: 0, travel: $("#xt").checked, note: "" });
+      const w = S.wallets.find(x => x.cur == c); if (w) w.bal -= a;
+      save(); draw();
+    }
+    function scan() { $("#xa").value = 15800; $("#xc").value = "KRW"; $("#xj").value = 0; $("#xd").value = today(); alert("Demo OCR: 15,800 KRW filled."); }
+    function addSub() {
+      const n = prompt("Plan name"); if (!n) return;
+      const c = (prompt("Currency: KRW or USD", "KRW") || "KRW").toUpperCase(), a = parseFloat(prompt("Monthly amount")), d = parseInt(prompt("Billing day (1-28)", "1"));
+      if (R[c] && a > 0) { S.subs.push({ n, amt: a, cur: c, day: d || 1 }); save(); draw(); }
+    }
+    function chart() {
+      const [n, l] = { 7: [7, 1], 30: [4, 7], 90: [3, 30], 180: [6, 30], 365: [12, 30] }[per], b = Array.from({ length: n }, () => ({ i: 0, x: 0 })), now = Date.now();
+      S.tx.filter(tx => !tx.travel).forEach(tx => { const k = Math.floor((now - new Date(tx.date)) / 864e5 / l); if (k >= 0 && k < n) b[n - 1 - k][tx.type == "Income" ? "i" : "x"] += cv(tx.amt, tx.cur, "KRW"); });
+      const mx = Math.max(1, ...b.map(o => Math.max(o.i, o.x))), av = b.reduce((a, o) => a + o.x, 0) / n, w = 300 / n;
+      $("#ch").innerHTML = `<svg viewBox="0 0 300 120">${b.map((o, k) => `<rect x="${k * w + 2}" y="${110 - o.i / mx * 100}" width="${w / 2 - 3}" height="${o.i / mx * 100}" fill="#BEB8CD"/><rect x="${k * w + w / 2}" y="${110 - o.x / mx * 100}" width="${w / 2 - 3}" height="${o.x / mx * 100}" fill="${o.x > av * 1.2 ? "#531245" : "#AAAAFF"}"/>`).join("")}</svg>`;
+    }
+
+    /* ---------- Tab 4: Goals ---------- */
+    function goals() {
+      const tr = S.tx.filter(tx => tx.travel).reduce((a, tx) => a + cv(tx.amt, tx.cur, "KRW"), 0);
+      return `
+      <div class="card vel row">
+        <div>
+          <b>${t("travelMode")}</b>
+          <div class="sm">${t("travelDesc")}</div>
+        </div>
+        <label class="switch" aria-label="Travel Mode">
+          <input type="checkbox" ${S.travel ? "checked" : ""} onchange="S.travel=this.checked;save();draw()">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="card">${t("travelSpent")}: <b class="num">${f(tr, "KRW")}</b></div>
+
+      <h2>${t("goalsTitle")}</h2>
+      ${S.goals.map((g, i) => {
+        const ml = Math.max(1, Math.ceil((new Date(g.dl) - new Date()) / 2592e6)), mo = Math.max(0, g.t - g.saved) / ml;
+        return `<div class="card">
+          <div class="row"><b>${esc(g.n)}</b><a onclick="S.goals.splice(${i},1);save();draw()">${t("del")}</a></div>
+          <div class="bar"><i style="width:${cl(g.saved / g.t) * 100}%"></i></div>
+          <div class="sm">${f(g.saved, g.cur)} / ${f(g.t, g.cur)} · ${g.dl}</div>
+          <div>${t("needMonth")}: <b class="num">${f(mo, g.cur)}</b></div>
+        </div>`;
+      }).join("")}
+      <button class="btn" onclick="addG()">${t("addGoal")}</button>`;
+    }
+    function addG() {
+      const n = prompt("Goal name"); if (!n) return;
+      const c = (prompt("Currency: " + CUR.join("/"), "KRW") || "KRW").toUpperCase(), tg = parseFloat(prompt("Target amount")), dl = prompt("Deadline (YYYY-MM-DD)"), sv2 = parseFloat(prompt("Already saved", "0")) || 0;
+      if (R[c] && tg > 0 && dl) { S.goals.push({ n, t: tg, cur: c, dl, saved: sv2 }); save(); draw(); }
+    }
+
+    /* ---------- Tab 5: AI Assistant ---------- */
+    function sendChat() {
+      const inp = $("#chatInput");
+      if (!inp) return;
+      const txt = inp.value.trim();
+      if (!txt) return;
+      chatLogs.push({ role: "me", text: txt });
+      chatLogs.push({ role: "ai", text: t("aiUnsupported") });
+      draw();
+    }
+
+    function hs() {
+      const K = tot("KRW"), m = today().slice(0, 7);
+      const ex = S.tx.filter(tx => tx.type == "Expense" && !tx.travel && Date.now() - new Date(tx.date) < 2592e6).reduce((a, tx) => a + cv(tx.amt, tx.cur, "KRW"), 0);
+      const r = S.inc ? (S.inc - ex) / S.inc : 0, a = Math.round(cl(r / .2) * 40), b = K >= S.visa * 1.2 ? 30 : K >= S.visa ? 15 : 0;
+      const tp = S.jars.reduce((x, j) => x + j.p, 0);
+      const over = S.jars.filter((j, i) => S.tx.filter(tx => tx.type == "Expense" && !tx.travel && tx.jar === i && tx.date.startsWith(m)).reduce((x, tx) => x + cv(tx.amt, tx.cur, "KRW"), 0) > S.inc * j.p / 100).length;
+      const c = tp == 100 ? Math.round(30 * (6 - over) / 6) : 0;
+      return { s: a + b + c };
+    }
+
+    function addAl() {
+      const p = $("#ap").value, th = parseFloat($("#at").value);
+      if (th > 0) { S.alerts.push({ p, th }); save(); draw(); }
+    }
+
+    function ai() {
+      const subTabs = `
+      <div class="tabs" style="margin-bottom:12px">
+        <button class="btn ${aiSubTab == 0 ? "" : "s"}" style="flex:1" onclick="aiSubTab=0;draw()">${t("aiTabChat")}</button>
+        <button class="btn ${aiSubTab == 1 ? "" : "s"}" style="flex:1" onclick="aiSubTab=1;draw()">${t("aiTabRate")}</button>
+      </div>`;
+
+      if (aiSubTab == 0) {
+        return `
+        ${subTabs}
+        <div class="chat-box">
+          <div class="chat-msgs" id="chatBox">
+            ${chatLogs.map(m => `<div class="msg ${m.role}">${esc(m.text)}</div>`).join("")}
+          </div>
+          <div class="chat-bar">
+            <input id="chatInput" placeholder="${t("aiPlaceholder")}" onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="btn" onclick="sendChat()">${t("send")}</button>
+          </div>
+        </div>`;
+      }
+
+      const h = hs();
+      return `
+      ${subTabs}
+      <div class="card deep">
+        <div class="sm">${t("healthScore")}</div>
+        <div class="big num">${h.s} / 100</div>
+        <div class="bar"><i style="width:${h.s}%"></i></div>
+      </div>
+      <h2>${t("rateAlert")}</h2>
+      <div class="card">
+        <div class="row">
+          <select id="ap">${["KRW/VND", "USD/KRW", "USD/VND", "KRW/USD"].map(x => `<option>${x}</option>`).join("")}</select>
+          <input id="at" type="number" step="any" placeholder="${t("threshold")}">
+        </div>
+        <button class="btn" onclick="addAl()">${t("setAlert")}</button>
+        ${S.alerts.map((a, i) => {
+          const [x, y] = a.p.split("/"), r = cv(1, x, y);
+          return `<div class="row" style="margin-top:8px">
+            <div><b>${a.p} ≥ ${a.th}</b><div class="sm">${r.toFixed(r < 1 ? 5 : 2)} · ${r >= a.th ? t("reached") : t("notReached")}</div></div>
+            <a onclick="S.alerts.splice(${i},1);save();draw()">${t("del")}</a>
+          </div>`;
+        }).join("")}
+      </div>
+      <p class="sm"><i>${t("aiDisclaimer")}</i></p>`;
+    }
+  </script>
+</body>
+</html>
