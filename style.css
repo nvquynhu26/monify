@@ -5,16 +5,20 @@
   --v: #623B70;
   --d: #531245;
   --t: #BEB8CD;
-  --card-bg: #FFFFFF;
-  --border-col: rgba(190, 184, 205, 0.75);
+  --bg: #FAF9F8;
+  --fg: #150811;
+  --card-bg: #FAF9F8;
+  --sub-fg: #623B70;
+  --border-c: #BEB8CD;
 }
 
-/* Chế độ Tối (Dark Mode) giữ nguyên hệ màu thương hiệu Monify */
+/* Chế độ tối (Dark Mode) sử dụng đúng hệ 6 màu của Monify */
 #app.dark-mode {
-  --s: #150811;
-  --c: #FAF9F8;
-  --card-bg: #22101D;
-  --border-col: rgba(170, 170, 255, 0.25);
+  --bg: #150811;
+  --fg: #FAF9F8;
+  --card-bg: #1f0d1a;
+  --sub-fg: #BEB8CD;
+  --border-c: #623B70;
 }
 
 * {
@@ -38,8 +42,8 @@ body {
   max-width: 393px;
   height: 100dvh;
   max-height: 852px;
-  background: var(--s);
-  color: var(--c);
+  background: var(--bg);
+  color: var(--fg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -51,7 +55,7 @@ body {
   body { padding: 18px; }
   #app {
     border-radius: 55px;
-    border: 10px solid #150811;
+    border: 10px solid var(--c);
     box-shadow: 0 24px 60px rgba(21, 8, 17, 0.35);
   }
   #app::before {
@@ -62,7 +66,7 @@ body {
     transform: translateX(-50%);
     width: 112px;
     height: 28px;
-    background: #150811;
+    background: var(--c);
     border-radius: 20px;
     z-index: 50;
     pointer-events: none;
@@ -79,8 +83,8 @@ header.topbar {
   justify-content: space-between;
   align-items: center;
   padding: 44px 16px 10px;
-  background: var(--s);
-  border-bottom: 1px solid var(--border-col);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-c);
   position: relative;
   z-index: 30;
 }
@@ -95,43 +99,37 @@ header.topbar {
   gap: 8px;
   font-weight: 700;
   font-size: 16px;
-  color: var(--c);
+  color: var(--fg);
+  cursor: pointer;
 }
 
 .brand-mini img {
-  height: 28px;
+  height: 26px;
   width: auto;
   object-fit: contain;
 }
 
-/* Nút Profile ở góc trên bên phải */
+/* Nút Profile trên thanh Header */
 .profile-pill {
   display: flex;
   align-items: center;
   gap: 7px;
   background: var(--card-bg);
-  border: 1px solid var(--border-col);
+  border: 1px solid var(--border-c);
   border-radius: 99px;
-  padding: 5px 11px 5px 6px;
-  color: var(--c);
-  font: inherit;
+  padding: 4px 10px 4px 5px;
+  cursor: pointer;
+  color: var(--fg);
   font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
 }
 
-.profile-pill.active {
-  border-color: var(--p);
-  background: var(--v);
-  color: #FAF9F8;
-}
-
-.avatar-dot {
+.profile-avatar {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--p);
-  color: #150811;
+  background: var(--v);
+  color: var(--s);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -176,26 +174,21 @@ nav button.on {
 
 .card {
   background: var(--card-bg);
-  border: 1px solid var(--border-col);
+  border: 1px solid var(--border-c);
   border-radius: 20px;
   padding: 14px;
   margin-bottom: 12px;
 }
 
-.dark { background: #150811; color: #FAF9F8; border: 0; }
-.vel { background: var(--v); color: #FAF9F8; border: 0; }
-.deep { background: var(--d); color: #FAF9F8; border: 0; }
-.g1 {
-  background: linear-gradient(135deg, var(--t), var(--card-bg), var(--p));
-  border: 1px solid var(--border-col);
-}
-#app.dark-mode .g1 {
-  background: linear-gradient(135deg, #531245, #22101D, #623B70);
-}
+.dark { background: var(--c); color: var(--s); border: 1px solid var(--v); }
+.vel { background: var(--v); color: var(--s); border: 0; }
+.deep { background: var(--d); color: var(--s); border: 0; }
+.g1 { background: linear-gradient(135deg, var(--t), var(--s), var(--p)); color: var(--c); border: 0; }
+.g1 .sm { color: var(--v); }
 
 .btn {
   background: var(--p);
-  color: #150811;
+  color: var(--c);
   border: 0;
   border-radius: 99px;
   padding: 10px 16px;
@@ -207,26 +200,26 @@ nav button.on {
   text-align: center;
 }
 
-.btn.s { background: var(--v); color: #FAF9F8; font-weight: 400; }
-.btn.danger { background: var(--d); color: #FAF9F8; width: 100%; }
+.btn.s { background: var(--v); color: var(--s); font-weight: 400; }
+.btn.danger { background: var(--d); color: var(--s); width: 100%; }
 .btn:disabled { background: var(--t); color: var(--v); cursor: not-allowed; }
-.vel .btn, .deep .btn, .dark .btn { background: var(--p); color: #150811; }
+.vel .btn, .deep .btn, .dark .btn { background: var(--p); color: var(--c); }
 
 input, select, textarea {
   width: 100%;
-  border: 1px solid var(--border-col);
+  border: 1px solid var(--border-c);
   border-radius: 12px;
-  padding: 9px 11px;
+  padding: 9px 10px;
   font: inherit;
   font-size: 13px;
-  background: var(--s);
-  color: var(--c);
+  background: var(--bg);
+  color: var(--fg);
   margin: 4px 0;
 }
 
 input[type=range] { padding: 0; accent-color: var(--v); }
 
-h1 { font-size: 26px; }
+h1 { font-size: 24px; }
 h2 { font-size: 15px; margin: 14px 0 8px; }
 a { color: var(--p); cursor: pointer; text-decoration: underline; }
 #app:not(.dark-mode) a { color: var(--v); }
@@ -257,13 +250,11 @@ a { color: var(--p); cursor: pointer; text-decoration: underline; }
 }
 .wallet-meta {
   font-size: 12px;
-  color: var(--v);
+  color: var(--sub-fg);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#app.dark-mode .wallet-meta { color: var(--t); }
-
 .wallet-right { flex: 0 1 48%; min-width: 0; text-align: right; }
 .wallet-bal {
   font-weight: 700;
@@ -284,14 +275,14 @@ a { color: var(--p); cursor: pointer; text-decoration: underline; }
 .bar.w i { background: var(--d); }
 
 .big { font-size: 28px; margin: 4px 0; word-break: break-word; }
-.sm { font-size: 12px; color: var(--v); }
-#app.dark-mode .sm, .dark .sm, .vel .sm, .deep .sm { color: var(--t); }
+.sm { font-size: 12px; color: var(--sub-fg); }
+.dark .sm, .vel .sm, .deep .sm { color: var(--t); }
 
-/* Launch Screen */
+/* Launch Screen (2 giây) */
 .launch-wrap {
   width: 100%;
   height: 100%;
-  background: #FFFFFF;
+  background: #FAF9F8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -302,108 +293,89 @@ a { color: var(--p); cursor: pointer; text-decoration: underline; }
   object-fit: cover;
 }
 
-/* Login Screen đồng bộ với màn hình Home + Logo nhỏ 50% + Input ngắn 30% (70%) ở giữa */
+/* Login Screen đồng bộ thiết kế Home: logo nhỏ 50%, form ngắn 30% căn giữa */
 .auth-screen {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100%;
-  padding: 24px 18px;
+  padding: 24px 20px;
   overflow-y: auto;
-  background: var(--s);
+  background: var(--bg);
 }
 
 .auth-hero-card {
-  width: 100%;
+  width: 88%;
+  background: linear-gradient(135deg, var(--t), var(--s), var(--p));
   border-radius: 24px;
-  padding: 22px 16px 26px;
-  text-align: center;
+  padding: 22px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+  color: var(--c);
+  box-shadow: 0 10px 26px rgba(21, 8, 17, 0.08);
+  margin-bottom: 18px;
 }
 
-.auth-logo-small {
-  width: 85px; /* Thu nhỏ 50% so với 170px cũ */
+/* Logo thu nhỏ 50% (từ 170px -> 85px) */
+.auth-hero-card img {
+  width: 85px;
   height: 85px;
   object-fit: contain;
   margin-bottom: 8px;
 }
 
-.auth-form-center {
-  width: 70%; /* Ngắn lại 30% và đặt chính giữa màn hình */
-  margin: 14px auto 0;
+/* Thanh nhập ID và mật khẩu ngắn lại 30% (width: 70%) và đặt giữa màn hình */
+.auth-form-box {
+  width: 70%;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.auth-form-center input {
-  text-align: left;
+.auth-form-box input {
+  width: 100%;
+  border-radius: 14px;
+  padding: 10px 12px;
   background: var(--card-bg);
 }
 
-.pw {
-  position: relative;
-  width: 100%;
-}
-.pw a {
-  position: absolute;
-  right: 10px;
-  top: 14px;
-  font-size: 11px;
-}
-
-/* Giao diện Transaction giống app ngân hàng */
-.tx-amount-box {
-  background: var(--s);
-  border: 1.5px solid var(--p);
-  border-radius: 16px;
-  padding: 12px;
-  margin: 8px 0 10px;
-  text-align: center;
-}
-.tx-amount-input {
-  border: 0 !important;
-  background: transparent !important;
-  font-size: 26px !important;
-  font-weight: 700;
-  text-align: center;
-  padding: 4px 0 !important;
-  margin: 0 !important;
-  color: var(--c);
-}
-.tx-amount-input:focus { outline: none; }
-
-.sub-seg {
-  display: flex;
-  background: var(--s);
-  border: 1px solid var(--border-col);
-  border-radius: 99px;
-  padding: 3px;
-  margin-bottom: 10px;
-}
-.sub-seg button {
-  flex: 1;
-  border: 0;
-  border-radius: 99px;
-  padding: 7px 8px;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  background: transparent;
-  color: var(--c);
-  cursor: pointer;
-}
-.sub-seg button.on {
-  background: var(--v);
-  color: #FAF9F8;
-}
+.pw { position: relative; width: 100%; }
+.pw a { position: absolute; right: 10px; top: 14px; font-size: 11px; }
 
 .tabs { display: flex; gap: 6px; overflow: auto; margin-bottom: 10px; }
 .tabs .btn { padding: 7px 12px; white-space: nowrap; }
 .best { border-color: var(--p); border-width: 2px; }
+
+/* Giao diện Transaction kiểu App Ngân hàng ở Tab Send */
+.tx-amount-box {
+  background: var(--bg);
+  border: 1.5px solid var(--v);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tx-amount-input {
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 24px !important;
+  font-weight: 700;
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  width: 65% !important;
+}
+
+.tx-amount-input:focus {
+  outline: none;
+}
 
 /* Nút trượt trái phải (Toggle Switch) */
 .switch {
@@ -429,14 +401,14 @@ a { color: var(--p); cursor: pointer; text-decoration: underline; }
   width: 22px;
   left: 3px;
   bottom: 3px;
-  background-color: #FAF9F8;
+  background-color: var(--s);
   transition: .25s;
   border-radius: 50%;
 }
 .switch input:checked + .slider { background-color: var(--p); }
 .switch input:checked + .slider::before {
   transform: translateX(22px);
-  background-color: #150811;
+  background-color: var(--c);
 }
 
 /* Chat UI cho Tab Trợ lý AI */
@@ -446,7 +418,7 @@ a { color: var(--p); cursor: pointer; text-decoration: underline; }
   display: flex;
   flex-direction: column;
   background: var(--card-bg);
-  border: 1px solid var(--border-col);
+  border: 1px solid var(--border-c);
   border-radius: 20px;
   padding: 12px;
   overflow: hidden;
@@ -470,20 +442,20 @@ a { color: var(--p); cursor: pointer; text-decoration: underline; }
 .msg.ai {
   align-self: flex-start;
   background: var(--v);
-  color: #FAF9F8;
+  color: var(--s);
   border-bottom-left-radius: 4px;
 }
 .msg.me {
   align-self: flex-end;
   background: var(--p);
-  color: #150811;
+  color: var(--c);
   border-bottom-right-radius: 4px;
 }
 .chat-bar {
   display: flex;
   gap: 6px;
   padding-top: 8px;
-  border-top: 1px solid var(--border-col);
+  border-top: 1px solid var(--border-c);
 }
 .chat-bar input { margin: 0; flex: 1; }
 .chat-bar button { padding: 8px 14px; }
