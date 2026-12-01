@@ -1,4 +1,4 @@
-const R = { KRW: 1400, VND: 25400, USD: 1, USDT: 1, EUR: 0.92, JPY: 150, RUB: 90, UZS: 12700, BYN: 3.27, CNY: 7.25 };
+const R = { KRW: 1400, VND: 25400, USD: 1, USDT: 1, EUR: 0.92, JPY: 150, RUB: 90, UZS: 12700, BYN: 3.27, CNY: 7.24 };
 const CUR = Object.keys(R), API = window.MONIFY_API || "";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -7,7 +7,7 @@ const cv = (a, x, y) => a / R[x] * R[y], cl = x => Math.max(0, Math.min(1, x));
 const ld = k => JSON.parse(localStorage.getItem(k) || "null"), sv = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const opt = d => CUR.map(c => `<option ${c == d ? "selected" : ""}>${c}</option>`).join(""), today = () => new Date().toISOString().slice(0, 10);
 
-/* 7 ngôn ngữ theo đúng danh sách: Anh - Hàn - Nga - Belarus - Uzbek - Việt - Trung */
+/* 7 Ngôn ngữ hiển thị của App: Anh - Hàn - Nga - Belarus - Uzbek - Việt - Trung */
 const LANGS = [
   { code: "en", label: "English (Anh)" },
   { code: "ko", label: "한국어 (Hàn)" },
@@ -21,20 +21,19 @@ const LANGS = [
 const I18N = {
   en: {
     nav: ["Home", "Send", "Spend", "Goals", "AI"],
-    profile: "Profile", fullName: "Full Name", dob: "Date of Birth", phone: "Phone Number", email: "Email",
-    darkMode: "Dark Mode", lightDarkDesc: "Switch between Light and Dark theme",
-    language: "App Language", logout: "Log out", saveProfile: "Save Profile", saved: "Saved!", backApp: "← Back",
-    loginTitle: "Sign In", userPh: "ID / Username", passPh: "Password", showHide: "Show",
-    noAcc: "No account yet?", regNow: "Register now", regTitle: "Create Account", backLogin: "← Back to Sign In",
+    profileTitle: "User Profile", fullName: "Full Name", dob: "Date of Birth", phone: "Phone Number", email: "Email",
+    themeMode: "Dark Mode", language: "App Language", saveProfile: "Save Profile", saved: "Saved!", logout: "Log out", backApp: "← Back",
+    loginTitle: "Sign In", userPh: "Username", passPh: "Password", showHide: "Show",
+    noAcc: "No account?", regNow: "Register", regTitle: "Create Account", backLogin: "← Back to Sign In",
     totalAsset: "Total Assets (incl. Savings)", wallets: "Wallets", addWallet: "+ Add Wallet",
     edit: "Edit", del: "Delete", savings: "Savings Accounts", matured: "Matured D+",
     visaGuard: "Visa Balance Guard", minBal: "Minimum required balance (KRW)", safe: "Safe", warn: "Warning: near threshold!", avail: "Available",
     limit50k: "$50,000/yr FX Limit Radar", record: "+ Record", taxNote: "Reminder: May tax settlement/refund. For reference only.",
     txTitle: "Transaction", txDomestic: "Domestic Transfer", txIntl: "International Transfer",
-    txAmt: "Transfer Amount", txBank: "Bank Name", txBankPh: "e.g. Toss Bank / Vietcombank",
+    txAmount: "Send Amount", txBank: "Bank Name", txBankPh: "e.g., Toss Bank, Vietcombank...",
     txAcc: "Account Number", txAccPh: "Enter recipient account number", txSendBtn: "Send Money Now",
-    txSuccess: "Transfer completed successfully!",
-    fxCmp: "International Rate Comparison", best: "Best", fee: "Fee",
+    txSuccess: "Transfer completed!", txInvalid: "Please enter valid amount, bank name and account number.",
+    fxCmp: "International Transfer Comparison", best: "Best", fee: "Fee",
     splitTitle: "Multi-Currency Group Split", directions: "Directions",
     jarsTitle: "6 Jars Budget", monthInc: "Monthly Income (KRW)", spent: "Spent",
     addExp: "Add Expense", amount: "Amount", travelExp: "Home-visit / Travel expense", save: "Save", scanDemo: "Scan Receipt (Demo)",
@@ -51,19 +50,18 @@ const I18N = {
   },
   ko: {
     nav: ["홈", "송금", "소비", "목표", "AI 비서"],
-    profile: "프로필", fullName: "성명", dob: "생년월일", phone: "전화번호", email: "이메일",
-    darkMode: "다크 모드", lightDarkDesc: "라이트 / 다크 화면 테마 전환",
-    language: "앱 언어", logout: "로그아웃", saveProfile: "프로필 저장", saved: "저장되었습니다!", backApp: "← 뒤로",
+    profileTitle: "사용자 프로필", fullName: "성명", dob: "생년월일", phone: "전화번호", email: "이메일",
+    themeMode: "다크 모드 (밝기 설정)", language: "앱 언어 설정", saveProfile: "프로필 저장", saved: "저장되었습니다!", logout: "로그아웃", backApp: "← 돌아가기",
     loginTitle: "로그인", userPh: "아이디", passPh: "비밀번호", showHide: "표시",
-    noAcc: "계정이 없으신가요?", regNow: "회원가입", regTitle: "회원가입", backLogin: "← 로그인으로 돌아가기",
+    noAcc: "계정이 없으신가요?", regNow: "회원가입", regTitle: "회원가입", backLogin: "← 로그인으로",
     totalAsset: "총자산 (예·적금 포함)", wallets: "내 지갑", addWallet: "+ 지갑 추가",
     edit: "수정", del: "삭제", savings: "예·적금 계좌", matured: "만기 경과 D+",
     visaGuard: "비자 잔고 보호 가드", minBal: "유지 필요 최소 잔고 (KRW)", safe: "안전", warn: "경고: 기준 잔고 임박!", avail: "가용 잔액",
     limit50k: "연간 $50,000 해외송금 한도", record: "+ 기록", taxNote: "알림: 5월 종합소득세 신고·환급 안내. 참고용입니다.",
-    txTitle: "송금하기 (Transaction)", txDomestic: "국내 송금", txIntl: "해외 송금",
-    txAmt: "보낼 금액", txBank: "은행명", txBankPh: "예: 토스뱅크 / 국민은행",
+    txTitle: "Transaction (송금하기)", txDomestic: "국내 송금", txIntl: "해외 송금",
+    txAmount: "보낼 금액", txBank: "은행명", txBankPh: "예: 토스뱅크, 국민은행, Vietcombank...",
     txAcc: "계좌번호", txAccPh: "받는 분 계좌번호 입력", txSendBtn: "송금 실행",
-    txSuccess: "송금이 완료되었습니다!",
+    txSuccess: "송금이 완료되었습니다!", txInvalid: "금액, 은행명, 계좌번호를 모두 입력해 주세요.",
     fxCmp: "해외송금 실시간 비교", best: "최적", fee: "수수료",
     splitTitle: "다통화 그룹 더치페이", directions: "길찾기",
     jarsTitle: "6개 통장 예산 관리", monthInc: "월 수입 (KRW)", spent: "지출",
@@ -81,19 +79,18 @@ const I18N = {
   },
   ru: {
     nav: ["Главная", "Перевод", "Расходы", "Цели", "AI"],
-    profile: "Профиль", fullName: "ФИО", dob: "Дата рождения", phone: "Номер телефона", email: "Email",
-    darkMode: "Тёмная тема", lightDarkDesc: "Переключение светлого и тёмного режима",
-    language: "Язык приложения", logout: "Выйти", saveProfile: "Сохранить", saved: "Сохранено!", backApp: "← Назад",
-    loginTitle: "Вход", userPh: "ID / Логин", passPh: "Пароль", showHide: "Показать",
-    noAcc: "Нет аккаунта?", regNow: "Регистрация", regTitle: "Регистрация", backLogin: "← Назад ко входу",
+    profileTitle: "Профиль пользователя", fullName: "ФИО", dob: "Дата рождения", phone: "Номер телефона", email: "Email",
+    themeMode: "Тёмная тема", language: "Язык приложения", saveProfile: "Сохранить", saved: "Сохранено!", logout: "Выйти", backApp: "← Назад",
+    loginTitle: "Вход", userPh: "Логин", passPh: "Пароль", showHide: "Показ.",
+    noAcc: "Нет аккаунта?", regNow: "Регистрация", regTitle: "Регистрация", backLogin: "← Ко входу",
     totalAsset: "Общие активы (вкл. вклады)", wallets: "Кошельки", addWallet: "+ Добавить кошелёк",
     edit: "Изм.", del: "Удалить", savings: "Сберегательные счета", matured: "Срок истёк D+",
     visaGuard: "Защита баланса визы", minBal: "Мин. остаток для визы (KRW)", safe: "Безопасно", warn: "Внимание: близко к порогу!", avail: "Доступно",
     limit50k: "Лимит переводов $50,000/год", record: "+ Записать", taxNote: "Напоминание: налоговый расчёт в мае. Справочно.",
-    txTitle: "Транзакция", txDomestic: "Внутренний перевод", txIntl: "Международный перевод",
-    txAmt: "Сумма перевода", txBank: "Название банка", txBankPh: "Напр. Toss Bank / Сбербанк",
-    txAcc: "Номер счёта", txAccPh: "Введите номер счёта получателя", txSendBtn: "Отправить деньги",
-    txSuccess: "Перевод успешно выполнен!",
+    txTitle: "Transaction (Перевод)", txDomestic: "Внутренний перевод", txIntl: "Международный перевод",
+    txAmount: "Сумма отправки", txBank: "Название банка", txBankPh: "Напр.: Toss Bank, Сбербанк...",
+    txAcc: "Номер счёта", txAccPh: "Введите номер счёта получателя", txSendBtn: "Отправить перевод",
+    txSuccess: "Перевод выполнен!", txInvalid: "Введите сумму, банк и номер счёта.",
     fxCmp: "Сравнение международных переводов", best: "Лучший", fee: "Комиссия",
     splitTitle: "Разделение счёта в разных валютах", directions: "Маршрут",
     jarsTitle: "Бюджет 6 кувшинов", monthInc: "Месячный доход (KRW)", spent: "Потрачено",
@@ -111,19 +108,18 @@ const I18N = {
   },
   be: {
     nav: ["Галоўная", "Перавод", "Выдаткі", "Мэты", "AI"],
-    profile: "Профіль", fullName: "Поўнае імя", dob: "Дата нараджэння", phone: "Нумар тэлефона", email: "Email",
-    darkMode: "Цёмны рэжым", lightDarkDesc: "Пераключэнне светлай і цёмнай тэмы",
-    language: "Мова праграмы", logout: "Выйсці", saveProfile: "Захаваць", saved: "Захавана!", backApp: "← Назад",
-    loginTitle: "Уваход", userPh: "ID / Лагін", passPh: "Пароль", showHide: "Паказаць",
-    noAcc: "Няма акаўнта?", regNow: "Рэгістрацыя", regTitle: "Рэгістрацыя", backLogin: "← Назад да ўваходу",
+    profileTitle: "Профіль карыстальніка", fullName: "Поўнае імя", dob: "Дата нараджэння", phone: "Нумар тэлефона", email: "Email",
+    themeMode: "Цёмны рэжым", language: "Мова праграмы", saveProfile: "Захаваць", saved: "Захавана!", logout: "Выйсці", backApp: "← Назад",
+    loginTitle: "Уваход", userPh: "Лагін", passPh: "Пароль", showHide: "Паказ.",
+    noAcc: "Няма акаўнта?", regNow: "Рэгістрацыя", regTitle: "Рэгістрацыя", backLogin: "← Да ўваходу",
     totalAsset: "Агульныя актывы (з укладамі)", wallets: "Кашалькі", addWallet: "+ Дадаць кашалёк",
     edit: "Змяніць", del: "Выдаліць", savings: "Ашчадныя рахункі", matured: "Тэрмін скончыўся D+",
     visaGuard: "Абарона балансу візы", minBal: "Мінімальны баланс (KRW)", safe: "Бяспечна", warn: "Увага: блізка да парога!", avail: "Даступна",
     limit50k: "Ліміт пераводаў $50,000/год", record: "+ Запісаць", taxNote: "Напамін: падатковы разлік у маі. Толькі для даведкі.",
-    txTitle: "Транзакцыя", txDomestic: "Унутраны перавод", txIntl: "Міжнародны перавод",
-    txAmt: "Сума пераводу", txBank: "Назва банка", txBankPh: "Напр. Toss Bank / Беларусбанк",
+    txTitle: "Transaction (Перавод)", txDomestic: "Унутраны перавод", txIntl: "Міжнародны перавод",
+    txAmount: "Сума адпраўкі", txBank: "Назва банка", txBankPh: "Напр.: Toss Bank, Беларусбанк...",
     txAcc: "Нумар рахунку", txAccPh: "Увядзіце нумар рахунку", txSendBtn: "Адправіць грошы",
-    txSuccess: "Перавод паспяхова выкананы!",
+    txSuccess: "Перавод выкананы!", txInvalid: "Увядзіце суму, банк і нумар рахунку.",
     fxCmp: "Параўнанне міжнародных пераводаў", best: "Лепшы", fee: "Камісія",
     splitTitle: "Падзел рахунку ў розных валютах", directions: "Маршрут",
     jarsTitle: "Бюджэт 6 збаноў", monthInc: "Штомесячны даход (KRW)", spent: "Выдаткавана",
@@ -135,25 +131,24 @@ const I18N = {
     aiWelcome: "Вітаю! Задайце пытанне пра вашы фінансы.",
     aiPlaceholder: "Увядзіце паведамленне...", send: "Адправіць",
     aiUnsupported: "Прыкладанне пакуль не падтрымлівае гэтую функцыю.",
-    healthScore: "Індэкс фінансавага здароўя", rateAlert: "Абвестка аб курсе валют", threshold: "Мэтавы курс", setAlert: "Усталяваць",
+    healthScore: "Індэкс фінансага здароўя", rateAlert: "Абвестка аб курсе валют", threshold: "Мэтавы курс", setAlert: "Усталяваць",
     reached: "МЭТА ДАСЯГНУТА", notReached: "не дасягнута",
     aiDisclaimer: "Аналіз носіць даведачны характар і не гарантуе дакладнага прагнозу курсу."
   },
   uz: {
     nav: ["Asosiy", "Oʻtkazma", "Xarajat", "Maqsad", "AI"],
-    profile: "Profil", fullName: "Toʻliq ism", dob: "Tugʻilgan sana", phone: "Telefon raqami", email: "Email",
-    darkMode: "Tungi rejim", lightDarkDesc: "Yorugʻ va qorongʻi rejimni almashtirish",
-    language: "Ilova tili", logout: "Chiqish", saveProfile: "Saqlash", saved: "Saqlandi!", backApp: "← Orqaga",
-    loginTitle: "Kirish", userPh: "ID / Login", passPh: "Parol", showHide: "Koʻrsatish",
-    noAcc: "Hisobingiz yoʻqmi?", regNow: "Roʻyxatdan oʻtish", regTitle: "Roʻyxatdan oʻtish", backLogin: "← Kirishga qaytish",
+    profileTitle: "Foydalanuvchi profili", fullName: "Toʻliq ism", dob: "Tugʻilgan sana", phone: "Telefon raqami", email: "Email",
+    themeMode: "Tungi rejim", language: "Ilova tili", saveProfile: "Saqlash", saved: "Saqlandi!", logout: "Chiqish", backApp: "← Orqaga",
+    loginTitle: "Kirish", userPh: "Login", passPh: "Parol", showHide: "Koʻrsat.",
+    noAcc: "Hisobingiz yoʻqmi?", regNow: "Roʻyxatdan oʻtish", regTitle: "Roʻyxatdan oʻtish", backLogin: "← Kirishga",
     totalAsset: "Jami aktivlar (omonatlar bilan)", wallets: "Hamyonlar", addWallet: "+ Hamyon qoʻshish",
     edit: "Tahrir", del: "Oʻchirish", savings: "Omonat hisoblari", matured: "Muddati tugagan D+",
     visaGuard: "Viza balansi himoyasi", minBal: "Minimal balans (KRW)", safe: "Xavfsiz", warn: "Ogohlantirish: chegaraga yaqin!", avail: "Mavjud",
     limit50k: "Yillik $50,000 oʻtkazma limiti", record: "+ Kiritish", taxNote: "Eslatma: May oyida soliq hisob-kitobi. Maʼlumot uchun.",
-    txTitle: "Tranzaksiya", txDomestic: "Ichki oʻtkazma", txIntl: "Xalqaro oʻtkazma",
-    txAmt: "Oʻtkazma summasi", txBank: "Bank nomi", txBankPh: "Masalan: Toss Bank / Agrobank",
+    txTitle: "Transaction (Pul oʻtkazish)", txDomestic: "Ichki oʻtkazma", txIntl: "Xalqaro oʻtkazma",
+    txAmount: "Oʻtkazma summasi", txBank: "Bank nomi", txBankPh: "Masalan: Toss Bank, Kapitalbank...",
     txAcc: "Hisob raqami", txAccPh: "Qabul qiluvchi hisob raqami", txSendBtn: "Pul yuborish",
-    txSuccess: "Oʻtkazma muvaffaqiyatli bajarildi!",
+    txSuccess: "Oʻtkazma amalga oshirildi!", txInvalid: "Summa, bank nomi va hisob raqamini kiriting.",
     fxCmp: "Xalqaro oʻtkazmalarni solishtirish", best: "Eng yaxshi", fee: "Komissiya",
     splitTitle: "Koʻp valyutali hisobni boʻlish", directions: "Yoʻnalish",
     jarsTitle: "6 koʻza byudjeti", monthInc: "Oylik daromad (KRW)", spent: "Sarflandi",
@@ -170,20 +165,19 @@ const I18N = {
     aiDisclaimer: "Tahlil faqat maʼlumot uchun va kelajakdagi kursni kafolatlamaydi."
   },
   vi: {
-    nav: ["Trang chủ", "Chuyển tiền", "Chi tiêu", "Mục tiêu", "Trợ lý AI"],
-    profile: "Hồ sơ", fullName: "Họ và tên", dob: "Ngày tháng năm sinh", phone: "Số điện thoại", email: "Email",
-    darkMode: "Chế độ tối", lightDarkDesc: "Chuyển đổi giao diện Sáng / Tối",
-    language: "Ngôn ngữ hiển thị", logout: "Đăng xuất", saveProfile: "Lưu thông tin", saved: "Đã lưu!", backApp: "← Quay lại",
-    loginTitle: "Đăng nhập", userPh: "ID / Tên đăng nhập", passPh: "Mật khẩu", showHide: "Hiện",
+    nav: ["Home", "Send", "Spend", "Goals", "AI"],
+    profileTitle: "Hồ sơ người dùng", fullName: "Họ và tên", dob: "Ngày tháng năm sinh", phone: "Số điện thoại", email: "Email",
+    themeMode: "Chế độ tối (Dark Mode)", language: "Ngôn ngữ hiển thị", saveProfile: "Lưu thông tin", saved: "Đã lưu!", logout: "Log out", backApp: "← Quay lại",
+    loginTitle: "Đăng nhập", userPh: "Tên đăng nhập", passPh: "Mật khẩu", showHide: "Hiện",
     noAcc: "Chưa có tài khoản?", regNow: "Đăng ký ngay", regTitle: "Đăng ký", backLogin: "← Quay lại đăng nhập",
     totalAsset: "Tổng tài sản (gồm sổ tiết kiệm)", wallets: "Ví tiền", addWallet: "+ Thêm ví",
     edit: "Sửa", del: "Xóa", savings: "Sổ tiết kiệm", matured: "Đã đáo hạn D+",
     visaGuard: "Lá chắn số dư Visa", minBal: "Số dư tối thiểu cần giữ (KRW)", safe: "An toàn", warn: "Cảnh báo: số dư sát ngưỡng!", avail: "Khả dụng",
     limit50k: "Radar hạn mức $50,000/năm", record: "+ Ghi nhận", taxNote: "Nhắc: quyết toán/hoàn thuế vào tháng 5. Chỉ mang tính tham khảo.",
-    txTitle: "Transaction (Chuyển tiền)", txDomestic: "Chuyển tiền nội địa", txIntl: "Chuyển tiền quốc tế",
-    txAmt: "Số tiền gửi", txBank: "Tên ngân hàng", txBankPh: "VD: Toss Bank / Vietcombank",
-    txAcc: "Số tài khoản", txAccPh: "Nhập số tài khoản người nhận", txSendBtn: "Xác nhận chuyển tiền",
-    txSuccess: "Chuyển tiền thành công!",
+    txTitle: "Transaction", txDomestic: "Gửi tiền nội địa", txIntl: "Gửi tiền quốc tế",
+    txAmount: "Số tiền gửi", txBank: "Tên ngân hàng", txBankPh: "VD: Toss Bank, Vietcombank...",
+    txAcc: "Số tài khoản", txAccPh: "Nhập số tài khoản người nhận", txSendBtn: "Xác nhận gửi tiền",
+    txSuccess: "Chuyển tiền thành công!", txInvalid: "Vui lòng nhập đầy đủ số tiền, tên ngân hàng và số tài khoản.",
     fxCmp: "So sánh chuyển tiền quốc tế", best: "Tốt nhất", fee: "Phí",
     splitTitle: "Chia tiền nhóm đa tiền tệ", directions: "Chỉ đường",
     jarsTitle: "6 chiếc lọ", monthInc: "Thu nhập tháng (KRW)", spent: "Đã chi",
@@ -200,46 +194,46 @@ const I18N = {
     aiDisclaimer: "Phân tích chỉ mang tính tham khảo dựa trên dữ liệu lịch sử, không cam kết dự đoán chính xác tỷ giá tương lai."
   },
   zh: {
-    nav: ["首页", "转账", "消费", "目标", "AI助手"],
-    profile: "个人资料", fullName: "姓名", dob: "出生日期", phone: "手机号码", email: "电子邮箱",
-    darkMode: "深色模式", lightDarkDesc: "切换浅色 / 深色外观模式",
-    language: "应用语言", logout: "退出登录", saveProfile: "保存资料", saved: "已保存！", backApp: "← 返回",
-    loginTitle: "登录", userPh: "ID / 用户名", passPh: "密码", showHide: "显示",
-    noAcc: "还没有账号？", regNow: "立即注册", regTitle: "创建账号", backLogin: "← 返回登录",
+    nav: ["首页", "转账", "支出", "目标", "AI助手"],
+    profileTitle: "个人资料", fullName: "姓名", dob: "出生日期", phone: "手机号码", email: "电子邮箱",
+    themeMode: "深色模式", language: "应用语言", saveProfile: "保存资料", saved: "已保存！", logout: "退出登录", backApp: "← 返回",
+    loginTitle: "登录", userPh: "用户名", passPh: "密码", showHide: "显示",
+    noAcc: "还没有账号？", regNow: "立即注册", regTitle: "注册账号", backLogin: "← 返回登录",
     totalAsset: "总资产（含定期存款）", wallets: "我的钱包", addWallet: "+ 添加钱包",
-    edit: "编辑", del: "删除", savings: "定期存款账户", matured: "已到期 D+",
-    visaGuard: "签证余额保护卫士", minBal: "最低保留余额 (KRW)", safe: "安全", warn: "警告：接近最低门槛！", avail: "可用余额",
-    limit50k: "年度 $50,000 汇款额度雷达", record: "+ 记录", taxNote: "提醒：5月综合所得税申报/退税，仅供参考。",
-    txTitle: "转账交易 (Transaction)", txDomestic: "境内转账", txIntl: "国际汇款",
-    txAmt: "转账金额", txBank: "银行名称", txBankPh: "例如：Toss Bank / 中国银行",
-    txAcc: "收款账号", txAccPh: "请输入收款人银行账号", txSendBtn: "立即转账",
-    txSuccess: "转账成功！",
+    edit: "编辑", del: "删除", savings: "储蓄账户", matured: "已到期 D+",
+    visaGuard: "签证余额保护", minBal: "最低保留余额 (KRW)", safe: "安全", warn: "警告：接近最低阈值！", avail: "可用余额",
+    limit50k: "年度 $50,000 汇款额度", record: "+ 记录", taxNote: "提示：5月综合所得税申报/退税提醒，仅供参考。",
+    txTitle: "Transaction (转账)", txDomestic: "境内转账", txIntl: "国际汇款",
+    txAmount: "转账金额", txBank: "银行名称", txBankPh: "例如：Toss Bank、中国银行...",
+    txAcc: "收款账号", txAccPh: "请输入收款人银行账号", txSendBtn: "确认转账",
+    txSuccess: "转账成功！", txInvalid: "请填写有效的金额、银行名称和账号。",
     fxCmp: "国际汇款实时对比", best: "最优", fee: "手续费",
-    splitTitle: "多币种AA制分账", directions: "导航",
-    jarsTitle: "6个罐子预算管理", monthInc: "月收入 (KRW)", spent: "已支出",
-    addExp: "添加支出", amount: "金额", travelExp: "回国 / 旅游支出", save: "保存", scanDemo: "扫描小票（演示）",
-    cashflow: "现金流分析", subs: "定期订阅服务", addSub: "+ 添加订阅",
-    travelMode: "回国 / 旅游模式", travelDesc: "将旅行支出与日常生活账单分开统计", travelSpent: "旅行支出总计",
+    splitTitle: "多币种 AA 制分账", directions: "导航",
+    jarsTitle: "六个罐子预算", monthInc: "月收入 (KRW)", spent: "已支出",
+    addExp: "添加支出", amount: "金额", travelExp: "回国 / 旅游支出", save: "保存", scanDemo: "扫描小票 (演示)",
+    cashflow: "现金流分析", subs: "定期订阅管理", addSub: "+ 添加订阅",
+    travelMode: "回国 / 旅游模式", travelDesc: "将旅行支出与日常韩国生活费分开统计", travelSpent: "旅行总支出",
     goalsTitle: "财务目标", needMonth: "每月需存", addGoal: "+ 添加目标",
-    aiTabChat: "AI 问答", aiTabRate: "汇率雷达",
-    aiWelcome: "您好！请随时向我咨询您的多币种财务问题。",
+    aiTabChat: "AI 问答聊天", aiTabRate: "汇率雷达",
+    aiWelcome: "您好！请随时咨询您的多币种财务问题。",
     aiPlaceholder: "输入消息...", send: "发送",
     aiUnsupported: "当前应用暂不支持此功能。",
     healthScore: "财务健康评分", rateAlert: "目标汇率提醒", threshold: "目标汇率", setAlert: "设置提醒",
     reached: "已达到目标", notReached: "未达到",
-    aiDisclaimer: "分析结果仅基于历史数据供参考，不保证未来汇率预测。"
+    aiDisclaimer: "分析仅基于历史数据供参考，不保证未来汇率走势。"
   }
 };
 
 const JN = ["Necessities", "Education", "Long-term Savings", "Play", "Investment", "Give"], JP = [40, 15, 15, 10, 10, 10];
 let S, U, tab = 0, per = 30, lang = ld("mf_lang") || "en", darkMode = !!ld("mf_dark");
-let profileView = false, txMode = "domestic", aiSubTab = 0, chatLogs = [];
+let profileOpen = false, txMode = "domestic", aiSubTab = 0, chatLogs = [];
 
 const t = k => (I18N[lang] || I18N.en)[k] || I18N.en[k] || k;
 
 function applyTheme() {
-  const el = $("#app");
-  if (el) el.classList.toggle("dark-mode", darkMode);
+  const appEl = $("#app");
+  if (!appEl) return;
+  appEl.classList.toggle("dark-mode", darkMode);
 }
 
 async function api(a, p) {
@@ -248,12 +242,12 @@ async function api(a, p) {
     return r.json();
   }
   const us = ld("mf_users") || [{
-    id: 1, username: "monify", fullName: "Monify Demo", dob: "2000-01-01",
-    phone: "+82 10-1234-5678", password: "828282", email: "demo@monify.app"
+    id: 1, username: "monify", fullName: "Monify User", dob: "2000-01-01",
+    phone: "010-1234-5678", password: "828282", email: "demo@monify.app"
   }];
   if (a == "login") {
     const u = us.find(x => x.username == p.username && x.password == p.password);
-    return u ? { ok: 1, user: u, data: ld("mf_d" + u.id) } : { ok: 0, msg: "Invalid ID or password" };
+    return u ? { ok: 1, user: u, data: ld("mf_d" + u.id) } : { ok: 0, msg: "Invalid username or password" };
   }
   if (a == "register") {
     if (us.some(x => x.username == p.username)) return { ok: 0, msg: "Username already exists" };
@@ -311,36 +305,35 @@ function seed() {
 const tot = (c = S.base) => S.wallets.reduce((a, w) => a + cv(w.bal, w.cur, c), 0) + S.savings.reduce((a, s) => a + cv(s.principal, s.cur, c), 0);
 const days = d => Math.ceil((new Date(d) - new Date()) / 864e5);
 
-/* ---------- 1. Launch Screen (2 giây, file launchscreen.jpg ở thư mục gốc GitHub) ---------- */
-function showLaunchScreen() {
+/* ---------- 1. Launch Screen (2 giây, đặt ngay thư mục gốc GitHub) ---------- */
+function startLaunchScreen() {
   applyTheme();
-  $("#app").innerHTML = `<div class="launch-wrap"><img src="./launchscreen.jpg" alt="Monify Launch" onerror="this.src='./logo.png';this.style.width='140px';this.style.height='auto'"></div>`;
+  $("#app").innerHTML = `<div class="launch-wrap"><img src="./launchscreen.jpg" alt="Monify Launch" onerror="this.src='./logo.png';this.style.width='90px';this.style.height='auto'"></div>`;
   setTimeout(login, 2000);
 }
+startLaunchScreen();
 
-/* ---------- 2. Auth Screens (Đồng bộ giao diện Home + Logo nhỏ 50% + Input 70% căn giữa) ---------- */
+/* ---------- 2. Auth Screens (Đồng bộ thiết kế Home, logo nhỏ 50%, form ngắn 30% căn giữa) ---------- */
 const eye = i => { const x = $("#" + i); x.type = x.type == "password" ? "text" : "password"; };
 
 function login() {
   applyTheme();
-  profileView = false;
   $("#app").innerHTML = `
   <div class="auth-screen">
-    <div class="card g1 auth-hero-card">
-      <img class="auth-logo-small" src="./logo.png" alt="Monify Logo" onerror="this.outerHTML='<h1>Monify</h1>'">
-      <h2 style="margin:2px 0 4px">Monify</h2>
+    <div class="auth-hero-card">
+      <img src="./logo.png" alt="Monify Logo" onerror="this.outerHTML='<h1>Monify</h1>'">
+      <b style="font-size:18px">Monify</b>
       <p class="sm">My Finance Manager</p>
-
-      <div class="auth-form-center">
-        <input id="u" placeholder="${t("userPh")}" autocomplete="username">
-        <div class="pw">
-          <input id="p" type="password" placeholder="${t("passPh")}" onkeydown="if(event.key==='Enter')doLogin()">
-          <a onclick="eye('p')">${t("showHide")}</a>
-        </div>
-        <p id="m" class="sm" style="color:var(--d);margin-top:4px"></p>
-        <button class="btn" style="width:100%;margin-top:10px" onclick="doLogin()">${t("loginTitle")}</button>
-        <p class="sm" style="margin-top:14px">${t("noAcc")}<br><a onclick="reg()">${t("regNow")}</a></p>
+    </div>
+    <div class="auth-form-box">
+      <input id="u" placeholder="${t("userPh")}" autocomplete="username">
+      <div class="pw">
+        <input id="p" type="password" placeholder="${t("passPh")}">
+        <a onclick="eye('p')">${t("showHide")}</a>
       </div>
+      <p id="m" class="sm" style="color:var(--d);margin-top:4px;text-align:center"></p>
+      <button class="btn" style="width:100%;margin-top:10px" onclick="doLogin()">${t("loginTitle")}</button>
+      <p class="sm" style="margin-top:14px;text-align:center">${t("noAcc")} <a onclick="reg()">${t("regNow")}</a></p>
     </div>
   </div>`;
 }
@@ -352,7 +345,7 @@ async function doLogin() {
   S = { ...blank(), ...(r.data || (U.id == 1 ? seed() : {})) };
   if (!r.data) save();
   chatLogs = [{ role: "ai", text: t("aiWelcome") }];
-  tab = 0; aiSubTab = 0; profileView = false;
+  tab = 0; aiSubTab = 0; profileOpen = false;
   draw();
 }
 
@@ -360,23 +353,23 @@ function reg() {
   applyTheme();
   $("#app").innerHTML = `
   <div class="auth-screen">
-    <div class="card g1 auth-hero-card">
-      <img class="auth-logo-small" style="width:68px;height:68px" src="./logo.png" alt="Monify Logo" onerror="this.outerHTML='<h2>Monify</h2>'">
-      <h2>${t("regTitle")}</h2>
-      <div class="auth-form-center" style="width:82%">
-        <input id="ru" placeholder="${t("userPh")}">
-        <input id="rn" placeholder="${t("fullName")}">
-        <input id="rd" type="date">
-        <input id="rph" type="tel" placeholder="${t("phone")}">
-        <div class="pw">
-          <input id="rp" type="password" placeholder="${t("passPh")}">
-          <a onclick="eye('rp')">${t("showHide")}</a>
-        </div>
-        <input id="re" type="email" placeholder="${t("email")}">
-        <p id="m" class="sm" style="color:var(--d)"></p>
-        <button class="btn" style="width:100%;margin-top:10px" onclick="doReg()">${t("regTitle")}</button>
-        <p class="sm" style="margin-top:12px"><a onclick="login()">${t("backLogin")}</a></p>
+    <div class="auth-hero-card" style="padding:14px">
+      <img src="./logo.png" alt="Monify Logo" style="width:65px;height:65px" onerror="this.outerHTML='<h2>Monify</h2>'">
+      <b style="font-size:16px">${t("regTitle")}</b>
+    </div>
+    <div class="auth-form-box">
+      <input id="ru" placeholder="${t("userPh")}">
+      <input id="rn" placeholder="${t("fullName")}">
+      <input id="rd" type="date">
+      <input id="rph" type="tel" placeholder="${t("phone")}">
+      <div class="pw">
+        <input id="rp" type="password" placeholder="${t("passPh")}">
+        <a onclick="eye('rp')">${t("showHide")}</a>
       </div>
+      <input id="re" type="email" placeholder="${t("email")}">
+      <p id="m" class="sm" style="color:var(--d);text-align:center"></p>
+      <button class="btn" style="width:100%;margin-top:8px" onclick="doReg()">${t("regTitle")}</button>
+      <p class="sm" style="margin-top:12px;text-align:center"><a onclick="login()">${t("backLogin")}</a></p>
     </div>
   </div>`;
 }
@@ -390,15 +383,27 @@ async function doReg() {
     password: $("#rp").value,
     email: $("#re").value.trim()
   };
-  if (!p.username || !p.fullName || !p.dob || !p.password || !p.email) return $("#m").textContent = "Please fill in required fields";
+  if (!p.username || !p.fullName || !p.dob || !p.password || !p.email) {
+    return $("#m").textContent = "Please fill in all required fields";
+  }
   const r = await api("register", p);
   if (!r.ok) return $("#m").textContent = r.msg;
   U = r.user; S = blank(); save();
   chatLogs = [{ role: "ai", text: t("aiWelcome") }];
-  tab = 0; profileView = false; draw();
+  tab = 0; profileOpen = false; draw();
 }
 
-/* ---------- 3. Profile View (Họ tên, Ngày sinh, SĐT, Email, Light/Dark, 7 Ngôn ngữ, Log out -> Launch Screen) ---------- */
+/* ---------- 3. Header & Profile View (Họ tên, Ngày sinh, SĐT, Email, Dark/Light Mode, 7 Ngôn ngữ, Log out -> Launchscreen) ---------- */
+function openProfile() {
+  profileOpen = true;
+  draw();
+}
+
+function closeProfile() {
+  profileOpen = false;
+  draw();
+}
+
 function toggleTheme(isDark) {
   darkMode = isDark;
   sv("mf_dark", darkMode);
@@ -430,23 +435,39 @@ async function saveProfile() {
 }
 
 function logout() {
-  U = null; S = null; profileView = false;
-  showLaunchScreen(); // Log out quay về Launch Screen 2s rồi vào màn hình Đăng nhập
+  U = null; S = null; profileOpen = false;
+  startLaunchScreen();
 }
 
-function renderProfile() {
+function renderHeader() {
+  const initials = (U.fullName || U.username || "M").slice(0, 1).toUpperCase();
+  return `
+  <header class="topbar">
+    <div class="brand-mini" onclick="profileOpen=false;tab=0;draw()">
+      <img src="./logo.png" alt="Monify" onerror="this.style.display='none'">
+      <span>Monify</span>
+    </div>
+    <button class="profile-pill" onclick="openProfile()" title="Profile">
+      <span class="profile-avatar">${esc(initials)}</span>
+      <span>${esc(U.fullName || U.username)}</span>
+    </button>
+  </header>`;
+}
+
+function renderProfileScreen() {
   return `
   <div class="row" style="margin-bottom:8px">
-    <h2 style="margin:0">👤 ${t("profile")}</h2>
-    <a onclick="profileView=false;draw()">${t("backApp")}</a>
+    <h2 style="margin:0">${t("profileTitle")}</h2>
+    <a onclick="closeProfile()">${t("backApp")}</a>
   </div>
-
-  <div class="card g1" style="text-align:center">
-    <div class="avatar-dot" style="width:48px;height:48px;font-size:18px;margin:0 auto 6px">
-      ${esc((U.fullName || U.username || "M")[0].toUpperCase())}
+  <div class="card g1">
+    <div class="row">
+      <div>
+        <b style="font-size:17px">${esc(U.fullName || U.username)}</b>
+        <div class="sm">@${esc(U.username)}</div>
+      </div>
+      <div class="profile-avatar" style="width:42px;height:42px;font-size:16px">${esc((U.fullName || U.username).slice(0, 1).toUpperCase())}</div>
     </div>
-    <b>${esc(U.fullName || U.username)}</b>
-    <div class="sm">@${esc(U.username)}</div>
   </div>
 
   <div class="card">
@@ -455,46 +476,29 @@ function renderProfile() {
     <div class="sm">${t("dob")}</div>
     <input id="pf_dob" type="date" value="${esc(U.dob || "")}">
     <div class="sm">${t("phone")}</div>
-    <input id="pf_phone" type="tel" value="${esc(U.phone || "")}" placeholder="+82 10-0000-0000">
+    <input id="pf_phone" type="tel" value="${esc(U.phone || "")}" placeholder="010-0000-0000">
     <div class="sm">${t("email")}</div>
     <input id="pf_email" type="email" value="${esc(U.email || "")}">
     <button class="btn" style="width:100%;margin-top:8px" onclick="saveProfile()">${t("saveProfile")}</button>
   </div>
 
-  <div class="card row">
-    <div>
-      <b>🌓 ${t("darkMode")}</b>
-      <div class="sm">${t("lightDarkDesc")}</div>
-    </div>
-    <label class="switch">
-      <input type="checkbox" ${darkMode ? "checked" : ""} onchange="toggleTheme(this.checked)">
-      <span class="slider"></span>
-    </label>
-  </div>
-
   <div class="card">
-    <div class="sm" style="margin-bottom:4px">🌐 ${t("language")}</div>
-    <select onchange="setLang(this.value)">
-      ${LANGS.map(l => `<option value="${l.code}" ${l.code == lang ? "selected" : ""}>${l.label}</option>`).join("")}
-    </select>
+    <div class="row">
+      <b>🌓 ${t("themeMode")}</b>
+      <label class="switch" aria-label="Dark Mode">
+        <input type="checkbox" ${darkMode ? "checked" : ""} onchange="toggleTheme(this.checked)">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div style="margin-top:10px">
+      <div class="sm" style="margin-bottom:4px">🌐 ${t("language")}</div>
+      <select onchange="setLang(this.value)">
+        ${LANGS.map(l => `<option value="${l.code}" ${l.code == lang ? "selected" : ""}>${l.label}</option>`).join("")}
+      </select>
+    </div>
   </div>
 
   <button class="btn danger" style="margin-top:4px" onclick="logout()">${t("logout")}</button>`;
-}
-
-function renderHeader() {
-  const initial = esc((U.fullName || U.username || "M")[0].toUpperCase());
-  return `
-  <header class="topbar">
-    <div class="brand-mini" onclick="profileView=false;tab=0;draw()" style="cursor:pointer">
-      <img src="./logo.png" alt="Monify" onerror="this.style.display='none'">
-      <span>Monify</span>
-    </div>
-    <button class="profile-pill ${profileView ? "active" : ""}" onclick="profileView=!profileView;draw()">
-      <span class="avatar-dot">${initial}</span>
-      <span>${t("profile")}</span>
-    </button>
-  </header>`;
 }
 
 /* ---------- Shell ---------- */
@@ -502,13 +506,15 @@ function draw() {
   applyTheme();
   $("#app").innerHTML = `
   ${renderHeader()}
-  <main>${profileView ? renderProfile() : [home, xfer, spend, goals, ai][tab]()}</main>
-  <nav>${t("nav").map((n, i) => `<button class="${!profileView && i == tab ? "on" : ""}" onclick="profileView=false;tab=${i};draw()">${n}</button>`).join("")}</nav>`;
-  if (!profileView && tab == 1) { cmp(); spl(); }
-  if (!profileView && tab == 2) chart();
-  if (!profileView && tab == 4 && aiSubTab == 0) {
-    const box = $("#chatBox");
-    if (box) box.scrollTop = box.scrollHeight;
+  <main>${profileOpen ? renderProfileScreen() : [home, xfer, spend, goals, ai][tab]()}</main>
+  <nav>${t("nav").map((n, i) => `<button class="${!profileOpen && i == tab ? "on" : ""}" onclick="profileOpen=false;tab=${i};draw()">${n}</button>`).join("")}</nav>`;
+  if (!profileOpen) {
+    if (tab == 1) { cmp(); spl(); }
+    if (tab == 2) chart();
+    if (tab == 4 && aiSubTab == 0) {
+      const box = $("#chatBox");
+      if (box) box.scrollTop = box.scrollHeight;
+    }
   }
 }
 
@@ -519,7 +525,7 @@ function home() {
   <div class="card g1">
     <div class="sm">${t("totalAsset")}</div>
     <div class="big num">${f(tot(), S.base)}</div>
-    <select style="width:auto" onchange="S.base=this.value;save();draw()">
+    <select style="width:auto;background:#FAF9F8;color:#150811" onchange="S.base=this.value;save();draw()">
       ${["KRW", "USD", "VND", "USDT"].map(c => `<option ${c == S.base ? "selected" : ""}>${c}</option>`).join("")}
     </select>
   </div>
@@ -587,25 +593,35 @@ function esav(id) {
 }
 function addSent() { const a = parseFloat(prompt("Amount transferred (USD)")); if (a > 0) { S.sent += a; save(); draw(); } }
 
-/* ---------- Tab 2: Send (Transaction đặt đầu tiên + Chuyển tiền nội địa / quốc tế + Các chức năng còn lại) ---------- */
-function sendBankTx() {
+/* ---------- Tab 2: Send (Transaction đặt đầu tiên + Gửi tiền nội địa / quốc tế) ---------- */
+function execTransaction() {
   const amt = parseFloat($("#tx_amt").value);
   const cur = $("#tx_cur").value;
   const bank = $("#tx_bank").value.trim();
   const acc = $("#tx_acc").value.trim();
-  if (!(amt > 0) || !bank || !acc) return alert("Please enter amount, bank name, and account number.");
-
+  if (!amt || amt <= 0 || !bank || !acc) {
+    return alert(t("txInvalid"));
+  }
   const w = S.wallets.find(x => x.cur == cur) || S.wallets[0];
-  if (w) w.bal -= cv(amt, cur, w.cur);
-  if (txMode === "intl") S.sent += cv(amt, cur, "USD");
-
+  if (w) {
+    w.bal = Math.max(0, w.bal - cv(amt, cur, w.cur));
+  }
+  if (txMode === "intl") {
+    S.sent += cv(amt, cur, "USD");
+  }
   S.tx.push({
-    id: "tx" + Date.now(), date: today(), type: "Expense", cur, amt,
-    jar: 0, wallet: w ? w.id : 0, travel: S.travel,
+    id: "tx" + Date.now(),
+    date: today(),
+    type: "Expense",
+    cur,
+    amt,
+    jar: 0,
+    wallet: w ? w.id : 0,
+    travel: S.travel,
     note: `${txMode === "domestic" ? "Domestic" : "Intl"} → ${bank} (${acc})`
   });
   save();
-  alert(`${t("txSuccess")}\n${bank} · ${acc}\n-${f(amt, cur)}`);
+  alert(`${t("txSuccess")}\n${f(amt, cur)} → ${bank} (${acc})`);
   draw();
 }
 
@@ -615,15 +631,18 @@ function cmp() {
   const r = P.map(p => { const fee = cv(p[1], "KRW", fr); return { n: p[0], fee, get: Math.max(0, cv(a - fee, fr, to) * (1 - p[2])), tm: p[3] }; }).sort((x, y) => y.get - x.get);
   $("#co").innerHTML = r.map((x, i) => `<div class="card ${i ? "" : "best"}" style="margin:6px 0"><div class="row"><b>${x.n}${i ? "" : " · " + t("best")}</b><b class="num">${f(x.get, to)}</b></div><div class="sm">${t("fee")} ${f(x.fee, fr)} · ${x.tm}</div></div>`).join("");
 }
+
 function qr() {
   let h = 0; for (const c of U.username) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   let s = ""; for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) { h = (h * 1103515245 + 12345) >>> 0; if ((h >>> 16) & 1 || (x < 3 && y < 3) || (x > 11 && y < 3) || (x < 3 && y > 11)) s += `<rect x=${x} y=${y} width=1 height=1 />`; }
   return `<svg viewBox="-1 -1 17 17" width="130" style="background:#FAF9F8;border-radius:12px" fill="#150811">${s}</svg>`;
 }
+
 function scanSim() {
   const a = +$("#qa").value || 0, p = $("#qp").value, r = $("#qr").value;
   $("#qo").textContent = `${f(a, p)} → ${f(cv(a, p, r) * .998, r)}`;
 }
+
 function spl() {
   const L = $("#sp").value.split("\n").map(l => l.split(",")).filter(x => x.length == 3 && R[x[2].trim().toUpperCase()]).map(x => ({ n: x[0].trim(), p: cv(+x[1], x[2].trim().toUpperCase(), "KRW") }));
   if (!L.length) { $("#so").innerHTML = ""; return; }
@@ -635,28 +654,24 @@ function spl() {
 
 function xfer() {
   const map = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-  const defCur = txMode === "domestic" ? "KRW" : "USD";
+  const defaultCur = txMode === "domestic" ? "KRW" : "USD";
   return `
-  <h2 style="margin-top:2px">💸 ${t("txTitle")}</h2>
+  <h2 style="margin-top:0">${t("txTitle")}</h2>
   <div class="card">
-    <div class="sub-seg">
-      <button class="${txMode === "domestic" ? "on" : ""}" onclick="txMode='domestic';draw()">${t("txDomestic")}</button>
-      <button class="${txMode === "intl" ? "on" : ""}" onclick="txMode='intl';draw()">${t("txIntl")}</button>
+    <div class="tabs" style="margin-bottom:10px">
+      <button class="btn ${txMode === "domestic" ? "" : "s"}" style="flex:1" onclick="txMode='domestic';draw()">${t("txDomestic")}</button>
+      <button class="btn ${txMode === "intl" ? "" : "s"}" style="flex:1" onclick="txMode='intl';draw()">${t("txIntl")}</button>
     </div>
-
+    <div class="sm">${t("txAmount")}</div>
     <div class="tx-amount-box">
-      <div class="sm">${t("txAmt")}</div>
       <input id="tx_amt" class="tx-amount-input num" type="number" placeholder="0">
-      <select id="tx_cur" style="width:auto;margin:4px auto 0;display:block;font-weight:700">${opt(defCur)}</select>
+      <select id="tx_cur" style="width:32%;margin:0;font-weight:700">${opt(defaultCur)}</select>
     </div>
-
     <div class="sm">${t("txBank")}</div>
     <input id="tx_bank" placeholder="${t("txBankPh")}">
-
     <div class="sm">${t("txAcc")}</div>
-    <input id="tx_acc" inputmode="numeric" placeholder="${t("txAccPh")}">
-
-    <button class="btn" style="width:100%;margin-top:10px" onclick="sendBankTx()">${t("txSendBtn")}</button>
+    <input id="tx_acc" placeholder="${t("txAccPh")}">
+    <button class="btn" style="width:100%;margin-top:10px" onclick="execTransaction()">${t("txSendBtn")}</button>
   </div>
 
   <h2>${t("fxCmp")}</h2>
@@ -665,19 +680,14 @@ function xfer() {
     <div class="row"><select id="cf" onchange="cmp()">${opt("KRW")}</select><select id="ct" onchange="cmp()">${opt("VND")}</select></div>
     <div id="co"></div>
   </div>
-
   <h2>My QR</h2>
   <div class="card dark" style="text-align:center">
     ${qr()}<p class="sm">@${esc(U.username)}</p>
     <input id="qa" type="number" placeholder="${t("amount")}" style="background:#FAF9F8;color:#150811">
-    <div class="row">
-      <select id="qp" style="background:#FAF9F8;color:#150811">${opt("KRW")}</select>
-      <select id="qr" style="background:#FAF9F8;color:#150811">${opt("VND")}</select>
-    </div>
+    <div class="row"><select id="qp" style="background:#FAF9F8;color:#150811">${opt("KRW")}</select><select id="qr" style="background:#FAF9F8;color:#150811">${opt("VND")}</select></div>
     <button class="btn" onclick="scanSim()">QR Pay (Demo)</button>
     <p id="qo" class="sm"></p>
   </div>
-
   <h2>${t("splitTitle")}</h2>
   <div class="card">
     <textarea id="sp" rows="4" oninput="spl()">An,300000,KRW
@@ -685,7 +695,6 @@ Dasha,100,USD
 Tan,2000000,VND</textarea>
     <div id="so"></div>
   </div>
-
   <h2>Global ATM & FX</h2>
   <div class="card">
     ${[["Global ATM 24/7 Myeongdong", "Myeongdong"], ["Currency Exchange Hongdae", "Hongdae"], ["Currency Exchange Itaewon", "Itaewon"]].map(x => `<div class="row"><b>${x[1]}</b><a href="${map(x[0])}" target="_blank" rel="noopener">${t("directions")}</a></div>`).join("")}
@@ -858,6 +867,3 @@ function ai() {
   </div>
   <p class="sm"><i>${t("aiDisclaimer")}</i></p>`;
 }
-
-/* Khởi chạy ứng dụng từ Launch Screen 2s */
-showLaunchScreen();
